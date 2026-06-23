@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /profile
+Disallow: /suppliers
+Disallow: /clients
+Disallow: /evaluate
+Disallow: /history
+
+Sitemap: https://riskora.dna-trust.com/sitemap.xml

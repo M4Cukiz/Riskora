@@ -1,0 +1,61 @@
+@startuml fig2_13_risk_composite_architecture
+'Figure 2.13 - Composite risk score calculation architecture (criticalityCalculator.ts / riskCalculator.ts)
+title Figure 2.13 — Composite Risk Score Calculation Architecture
+
+left to right direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam PackageBackgroundColor #F4F6F7
+skinparam PackageBorderColor #95A5A6
+skinparam CardBackgroundColor #FDFEFE
+skinparam CardBorderColor #34495E
+skinparam ArrowColor #34495E
+
+package "criticalityCalculator.ts\n(Criticality Score)" {
+  card "Business impact\nIT 20% | Non-IT 30%" as D1
+  card "Data access\nIT 30% | Non-IT 15%" as D2
+  card "System access\nIT 20% | Non-IT 10%" as D3
+  card "Operational dependency\nIT 15% | Non-IT 25%" as D4
+  card "Regulatory compliance\nIT 15% | Non-IT 20%" as D5
+  card "criticalityScore\n[0..100]" as CS
+
+  D1 --> CS
+  D2 --> CS
+  D3 --> CS
+  D4 --> CS
+  D5 --> CS
+}
+
+package "riskCalculator.ts\n(Composite Risk Score)" {
+  card "Questionnaire maturity\nIT 40% | Non-IT 30%" as P1
+  card "Criticality exposure\nIT 25% | Non-IT 30%" as P2
+  card "Sanctions intelligence\nIT 20% | Non-IT 20%" as P3
+  card "Documentary compliance\nIT 15% | Non-IT 20%" as P4
+  card "compositeScore\n[0..100]" as RS
+
+  P1 --> RS
+  P2 --> RS
+  P3 --> RS
+  P4 --> RS
+}
+
+card "Final Risk Level" as Final
+
+CS .right.> P2 : expositionScore =\n100 - criticalityScore
+RS -right-> Final
+
+package "Decision Thresholds" {
+  card "Low >= 80\nAnnual monitoring" as L1
+  card "Medium >= 60\nSemi-annual monitoring" as L2
+  card "High >= 40\nQuarterly + 30-day plan" as L3
+  card "Critical < 40\nMonthly monitoring +\ncontract review" as L4
+}
+
+Final --> L1
+Final --> L2
+Final --> L3
+Final --> L4
+
+@enduml

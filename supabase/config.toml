@@ -1,0 +1,34 @@
+project_id = "acwxvhsfpfcqchytecbl"
+
+[api]
+enabled = true
+
+[db]
+port = 54322
+major_version = 15
+
+[functions.validate-document]
+verify_jwt = false
+
+[functions.provision-auth-user]
+verify_jwt = false
+
+[functions.resend-email]
+verify_jwt = false
+
+[functions.send-questionnaire-email]
+verify_jwt = false
+
+# Continuous monitoring — called by pg_cron (no JWT from scheduler)
+[functions.monitoring-scheduler]
+verify_jwt = false
+
+[functions.questionnaire-reminder]
+verify_jwt = false
+
+[functions.ingest-adverse-media]
+verify_jwt = false
+
+# Threat intelligence — requires authenticated user JWT
+[functions.threat-intel-lookup]
+verify_jwt = true

@@ -1,0 +1,52 @@
+@startuml fig2_1_usecase_global_overview
+'Figure 2.1 - Global Use Case Diagram of Risk Compass
+title Figure 2.1 — Global Use Case Diagram (3 system roles + supplier portal)
+
+left to right direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam UsecaseBackgroundColor #FDFEFE
+skinparam UsecaseBorderColor #34495E
+skinparam ArrowColor #34495E
+skinparam ActorBorderColor #34495E
+
+actor "Administrator" as Admin
+actor "Consultant /\nAnalyst" as Consultant
+actor "Client /\nProspect" as Client
+actor "Supplier /\nExternal Portal" as Supplier
+
+rectangle "Risk Compass" {
+  usecase "1. Vendor Management\n(Onboarding & Portfolio)" as UC1
+  usecase "2. Risk Assessment\n(Due Diligence & Scoring)" as UC2
+  usecase "3. Continuous Monitoring\n& Risk Register" as UC3
+  usecase "4. Risk Remediation" as UC4
+  usecase "5. Reporting & Visualization" as UC5
+  usecase "6. Operational Efficiency\n(Support & Notifications)" as UC6
+  usecase "7. Administration & Governance\n(RBAC, Audit, Announcements)" as UC7
+}
+
+Admin --> UC1
+Admin --> UC2
+Admin --> UC3
+Admin --> UC4
+Admin --> UC5
+Admin --> UC6
+Admin --> UC7
+
+Consultant --> UC1
+Consultant --> UC2
+Consultant --> UC3
+Consultant --> UC4
+Consultant --> UC5
+Consultant --> UC6
+
+Client --> UC1
+Client --> UC5
+Client --> UC6
+
+UC2 ..> Supplier : <<extend>>
+UC3 ..> Supplier : <<extend>>
+
+@enduml

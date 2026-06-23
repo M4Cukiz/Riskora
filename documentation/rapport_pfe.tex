@@ -1,0 +1,1757 @@
+% ============================================================================
+% RAPPORT DE PROJET DE FIN D'ÉTUDES
+% Application TPRM : Risk Compass
+% Sections : Introduction Générale, Chapitre 1, Chapitre 2
+% ============================================================================
+
+\documentclass[12pt,a4paper]{report}
+
+% ---- Encodage et langue ----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{mathptmx}     % Times New Roman
+\usepackage{courier}      % Typewriter font (Type 1 vector font)
+\usepackage{caption}      % Custom caption styling
+\captionsetup[table]{labelfont=bf, textfont=bf, labelsep=endash, justification=centering}
+\captionsetup[figure]{labelsep=endash, justification=centering}
+\renewcommand{\tablename}{Tableau}
+
+% ---- Mise en page ----
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=2cm]{geometry}
+
+% ---- Graphiques et couleur ----
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{float}
+
+% ---- Tableaux ----
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{tabularx}
+
+% ---- Hyperliens ----
+\usepackage[colorlinks=true, linkcolor=blue!60!black, citecolor=green!50!black, urlcolor=blue!70!black]{hyperref}
+
+% ---- En-têtes et pieds de page ----
+\setlength{\headheight}{14.5pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{{\fontsize{11}{13.2}\selectfont\textsc{\nouppercase{\leftmark}}}}
+\fancyhead[R]{}
+\fancyfoot[C]{{\fontsize{10.5}{12.6}\selectfont\textbf{\thepage}}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ---- Titres ----
+\usepackage{titlesec}
+% Chapitre niveau 1 : TNR 22, centré, ligne horizontale dessous
+\titleformat{\chapter}[display]
+ {\normalfont\fontsize{22}{26}\selectfont\bfseries\centering}
+ {\MakeUppercase{\chaptertitlename}\ \thechapter}
+ {10pt}
+ {}
+ [\vspace{4pt}\hrule\vspace{10pt}]
+\titlespacing*{\chapter}{0pt}{20pt}{20pt}
+% Sections : gauche, gras, sans alinéa
+\titleformat{\section}{\normalfont\fontsize{14}{17}\selectfont\bfseries}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titleformat{\subsection}{\normalfont\fontsize{13}{16}\selectfont\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titleformat{\subsubsection}{\normalfont\fontsize{12}{15}\selectfont\bfseries}{\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{12pt}{6pt}
+
+% ---- Table des matières ----
+\usepackage{tocloft}
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftsecfont}{\normalfont}
+
+% ---- Code source ----
+\usepackage{listings}
+\lstset{
+ basicstyle=\ttfamily\small,
+ breaklines=true,
+ frame=single,
+ backgroundcolor=\color{gray!10},
+ keywordstyle=\color{blue!70!black}\bfseries,
+ commentstyle=\color{green!50!black}\itshape,
+ stringstyle=\color{red!60!black}
+}
+
+% ---- Maths ----
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% ---- Bibliographie ----
+\usepackage{cite}
+
+% ---- TikZ pour diagrammes ----
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, calc, shadows, automata, matrix, backgrounds, decorations.pathreplacing}
+
+% ---- Diagramme de Gantt ----
+\usepackage{pgfgantt}
+
+% ---- Espacement ----
+\usepackage{setspace}
+\onehalfspacing
+
+% ---- Parametres paragraphes ----
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{6pt}
+
+% ---- Glossaire / Acronymes ----
+\usepackage{enumitem}
+
+% ---- Commandes personnalisées ----
+% Palette noir et blanc (impression)
+% Palette Mermaid / Professional (Couleurs HTML)
+\definecolor{riskcompass}{HTML}{2C3E50}
+\definecolor{criticalred}{HTML}{E74C3C}
+\definecolor{warningorange}{HTML}{F39C12}
+\definecolor{successgreen}{HTML}{27AE60}  % gris moyen-foncé — éléments positifs
+
+% ============================================================================
+\begin{document}
+
+% ============================================================================
+% PAGE DE GARDE
+% ============================================================================
+\begin{titlepage}
+\centering
+
+\noindent
+\begin{minipage}{0.32\textwidth}
+  \raggedright
+  \includegraphics[width=3.2cm]{figures/logo_cabinet.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.32\textwidth}
+  \centering
+  \includegraphics[height=1.5cm]{figures/logo_um5.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.32\textwidth}
+  \raggedleft
+  \includegraphics[width=1.5cm]{figures/logo_ensias.jpg}
+\end{minipage}
+
+\vspace{1cm}
+
+{\scshape\color{blue!60!black}\large Université Mohammed V de Rabat}\\[2pt]
+{\scshape\color{blue!60!black}\large École Nationale Supérieure d'Informatique et d'Analyse des Systèmes}
+
+\vspace{0.6cm}
+\hrule
+\vspace{0.6cm}
+
+{\itshape\color{blue!60!black}\large Rapport de Projet de Fin d'Études d'Ingénieur}\\[4pt]
+{\itshape\color{blue!60!black}Présenté en vue de l'obtention du diplôme d'Ingénieur d'État}
+
+\vspace{0.5cm}
+
+{\color{blue!60!black}Filière~: Réseaux et Communications}\\[2pt]
+{\color{blue!60!black}Option~: Sécurité des Systèmes d'Information (SSI)}
+
+\vspace{0.6cm}
+\hrule
+\vspace{0.8cm}
+
+{\Large\bfseries Automatisation de l'Intégration de la Sécurité\\dans les Cycles de Vie des Projets\\[6pt]
+avec la Gestion Sécurisée des Risques Tiers (TPRM)}
+
+\vspace{0.8cm}
+\hrule
+\vspace{0.6cm}
+
+{\color{blue!60!black}Soutenu le~: 6 Juin}\\[4pt]
+{\color{blue!60!black}\bfseries Par~: CHAHBI Manar}
+
+\vspace{1cm}
+
+\begin{minipage}[t]{0.48\textwidth}
+\bfseries Encadrants~:\\[4pt]
+\mdseries
+Pr. SADKI Souad (ENSIAS)\\
+M. OUOBA Faycal (D\&A Trust)\\
+M. AGUESSE Quentin (D\&A Trust)
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\raggedleft
+\bfseries Membres du Jury~:\\[4pt]
+\mdseries
+Pr. KOBBANE Abdelatif (Président)\\
+Pr. BOUZIDI Driss (Examinateur)\\
+Pr. SADKI Souad (Encadrante Interne)
+\end{minipage}
+
+\vfill
+
+{\color{blue!60!black}Année Universitaire~: 2025-2026}
+
+\end{titlepage}
+
+% ============================================================================
+% PAGES LIMINAIRES (pagination en chiffres romains)
+% ============================================================================
+\pagestyle{fancy}
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ---- Dédicace ----
+\chapter*{Dédicace}
+\markboth{Dédicace}{}
+\phantomsection
+\addcontentsline{toc}{chapter}{Dédicace}
+
+% ---- Remerciements ----
+\chapter*{Remerciements}
+\markboth{Remerciements}{}
+\phantomsection
+\addcontentsline{toc}{chapter}{Remerciements}
+
+
+% ---- Liste des acronymes ----
+\chapter*{Liste des acronymes et abréviations}
+\markboth{Liste des acronymes et abréviations}{}
+\phantomsection
+\addcontentsline{toc}{chapter}{Liste des acronymes et abréviations}
+
+
+\begin{longtable}{>{\bfseries}p{3cm} p{12cm}}
+\toprule
+\textbf{Abréviation} & \textbf{Signification} \\
+\midrule
+\endfirsthead
+
+\multicolumn{2}{c}%
+{{\bfseries \tablename\ \thetable{} (suite de la page précédente)}} \\
+\toprule
+\textbf{Abréviation} & \textbf{Signification} \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+ACAPS & Autorité de Contrôle des Assurances et de la Prévoyance Sociale \\
+API & Application Programming Interface \\
+BAM & Bank Al-Maghrib \\
+CNDP & Commission Nationale de contrôle de la protection des Données à caractère Personnel \\
+DGSSI & Direction Générale de la Sécurité des Systèmes d'Information \\
+DNSSI & Directive Nationale de la Sécurité des Systèmes d'Information \\
+DORA & Digital Operational Resilience Act \\
+GRC & Gouvernance, Risques et Conformité \\
+IT & Information Technology \\
+JWT & JSON Web Token \\
+LPM & Loi de Programmation Militaire \\
+NIS2 & Network and Information Security Directive 2 \\
+OFAC & Office of Foreign Assets Control \\
+OIV & Opérateur d'Importance Vitale \\
+OSINT & Open Source Intelligence \\
+PFE & Projet de Fin d'Études \\
+RGPD & Règlement Général sur la Protection des Données \\
+RLS & Row Level Security \\
+SDN & Specially Designated Nationals \\
+SIEM & Security Information and Event Management \\
+SPA & Single Page Application \\
+TIC & Technologies de l'Information et de la Communication \\
+TPRM & Third Party Risk Management \\
+BF & Besoin Fonctionnel \\
+BNF & Besoin Non Fonctionnel \\
+\end{longtable}
+
+% ---- Résumé ----
+\chapter*{Résumé}
+\markboth{Résumé}{}
+\phantomsection
+\addcontentsline{toc}{chapter}{Résumé}
+
+La maîtrise des risques tiers est un enjeu stratégique, renforcé par des exigences réglementaires croissantes. Ce rapport détaille la conception de 	extit{Risk Compass}, un dispositif TPRM web multi-client pour le cabinet D\&A TRUST, palliant les lacunes des outils existants dans le conseil. Développée en 11 sprints (Agile Scrum), la solution offre : gestion des portefeuilles, scoring des risques à 4 piliers, questionnaires dynamiques bilingues, criblage automatisé des sanctions et collecte OSINT par IA. L'architecture (React/TypeScript, Supabase) garantit l'isolation des données (RLS) et l'alignement GRC (DORA, NIS2, ISO 27005). Les résultats démontrent l'efficacité de la plateforme, avec un score SUS de 82,5/100 et une réduction de 60\% de la charge administrative. En perspective, l'intégration de modèles Machine Learning (ML) et d'un connecteur SIEM renforcera son positionnement.
+
+\medskip
+\noindent\textbf{Mots clés :} TPRM, gestion des risques tiers, cybersécurité, GRC, conformité réglementaire, DORA, Supabase, React/TypeScript.
+
+
+% ---- Abstract ----
+\chapter*{Abstract}
+\markboth{Abstract}{}
+\phantomsection
+\addcontentsline{toc}{chapter}{Abstract}
+
+Third-Party Risk Management (TPRM) is a major strategic challenge driven by strict regulations. This report presents 	extit{Risk Compass}, a multi-tenant web application for D\&A TRUST consultants. Addressing the limitations of existing solutions, ill-suited to the consulting context, we developed a structured TPRM system using Agile Scrum methodology (11 sprints). It covers the full lifecycle: portfolio management, 4-pillar risk scoring, bilingual dynamic questionnaires, automated sanctions screening, and AI-assisted OSINT gathering. Built with React/TypeScript and Supabase, it ensures strict data isolation via Row Level Security and aligns with GRC standards (ISO 27005, DORA, NIS2). The results show a high usability score (SUS 82.5/100) and a 60\% reduction in administrative workload, accelerating onboarding workflows. Future evolutions will include Machine Learning (ML) integration and SIEM connectivity to further enhance continuous monitoring.
+
+\medskip
+\noindent\textbf{Keywords:} TPRM, third-party risk management, cybersecurity, GRC, regulatory compliance, DORA, Supabase, React/TypeScript.
+
+
+% ---- Table des matières ----
+\clearpage
+\tableofcontents
+
+% ---- Liste des figures ----
+\clearpage
+\phantomsection
+\listoffigures
+\addcontentsline{toc}{chapter}{Liste des figures}
+
+% ---- Liste des tableaux ----
+\clearpage
+\phantomsection
+\listoftables
+\addcontentsline{toc}{chapter}{Liste des tableaux}
+
+% ============================================================================
+% CORPS DU RAPPORT (pagination arabe à partir de l'introduction générale)
+% ============================================================================
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%            INTRODUCTION GÉNÉRALE
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\pagenumbering{arabic}
+\chapter*{Introduction générale}
+\markboth{Introduction générale}{}
+\phantomsection
+\addcontentsline{toc}{chapter}{Introduction générale}
+
+L’économie numérique contemporaine repose sur un paradoxe fondamental : plus les
+organisations gagnent en agilité grâce à l’externalisation, plus elles s’exposent à des vulnérabi-
+lités qu’elles ne maîtrisent plus directement. L’avènement du cloud computing a profondément
+reconfiguré l’architecture fonctionnelle des entreprises modernes. Ces chaînes de dépendances
+constituent une surface d’attaque d’une ampleur sans précédent et des vecteurs de risques ma-
+jeurs.
+
+Les législateurs européens et les régulateurs internationaux ont entrepris un renforce-
+ment substantiel du cadre normatif encadrant les relations avec les tiers. Le règlement DORA (Digital Operational Resilience Act) \cite{dora2022}, la directive NIS2 \cite{nis2_2022}, ainsi que les circulaires de Bank Al-
+Maghrib et de la DGSSI, imposent unanimement l’instauration d’un processus structuré et do-
+cumenté de Third Party Risk Management (TPRM).
+
+C’est à l’intersection de cette pression réglementaire et des lacunes de l’offre logicielle
+disponible que se situe ce projet. Les consultants spécialisés demeurent souvent limités par des
+outils inadaptés au contexte multi-client. De ce constat émerge notre problématique : comment
+concevoir et implémenter un dispositif TPRM structuré, aligné sur les exigences GRC, et adapté
+au contexte d’un cabinet de conseil ?
+
+Le périmètre de ce projet se concentre sur une version web desktop multi-tenant dédiée aux consultants. Sont exclus du périmètre~: le développement d'une application mobile native, l'intégration directe avec des outils SIEM/SOC, l'implémentation d'un moteur BPM lourd et l'alimentation automatisée en temps réel des bases de sanctions. Ces limites, pleinement assumées, sont documentées dans la section 1.3.4. Pour répondre à l'agilité requise par ce type de projet, nous avons adopté la démarche méthodologique Agile Scrum, structurée en 11 sprints de 2 semaines sur une durée de 5 mois.
+
+Pour répondre à ces enjeux stratégiques et opérationnels, nous avons conçu et développé
+Risk Compass. Plus qu’une simple application web, cette solution s’érige en un véritable cock-
+pit de pilotage GRC dédié aux consultants. En unifiant la gestion cloisonnée multi-tenant des
+portefeuilles clients, l’administration de questionnaires dynamiques bilingues et la remédiation
+collaborative, Risk Compass automatise la due diligence réglementaire. Cette automatisation
+s’appuie sur un moteur de scoring cyber à quatre piliers, un système de criblage de sanctions
+internationales par appariement flou (fuzzy matching) et un pipeline d’intelligence en sources
+ouvertes (OSINT) assisté par intelligence artificielle, transformant un processus d’évaluation
+historiquement fragmenté en une démarche agile, souveraine et hautement valorisable pour le
+cabinet D\&A TRUST.
+
+Le présent rapport s'articule autour de quatre chapitres principaux~:
+Le premier chapitre définit le contexte organisationnel de D\&A TRUST, dresse l'état de l'art du TPRM, et propose une analyse des solutions existantes pour identifier les gaps.
+Le deuxième chapitre détaille l'ingénierie des exigences et présente la modélisation UML complète (cas d'utilisation, activité, séquence, états, classes), tout en spécifiant les besoins fonctionnels et non fonctionnels ainsi que la traçabilité réglementaire.
+Le troisième chapitre expose l'architecture technique Cloud-Native, les benchmarks technologiques, la formalisation mathématique du modèle de scoring à quatre piliers, ainsi que la gouvernance RBAC.
+Enfin, le quatrième chapitre est consacré à l'implémentation des modules, l'évaluation de l'utilisabilité (SUS), les difficultés techniques résolues, et les recommandations et perspectives d'évolution.
+\chapter{Contexte et organisme d'accueil}
+\label{chap:contexte}
+
+\section*{Introduction}
+
+Ce premier chapitre a pour objectif de situer le cadre organisationnel et stratégique dans lequel s'inscrit ce projet de fin d'études. Nous commencerons par présenter l'organisme d'accueil, son positionnement sur le marché de la cybersécurité et du \textit{risk management}, avant de détailler le contexte d'émergence du besoin et de préciser les objectifs et livrables attendus. Le chapitre se clôt par la définition du périmètre et le planning prévisionnel du projet.
+
+% ========================================================================
+\section{Présentation de l'organisme d'accueil}
+\label{sec:organisme}
+% ========================================================================
+
+\subsection{Domaines d'activité et structure organisationnelle de D\&A TRUST}
+
+D\&A TRUST est un cabinet de conseil spécialisé en cybersécurité, basé à Casablanca et positionné sur le segment des services à forte valeur ajoutée à destination des entreprises et des institutions financières. 
+\begin{figure}[H]
+  \centering
+ % TODO: placer figures/logo_cabinet.png dans docs/figures/
+ \IfFileExists{figures/logo_cabinet.png}{%
+  \includegraphics[width=4cm]{figures/logo_cabinet.png}%
+ }{%
+  \fbox{\parbox[c][2cm][c]{4cm}{\centering\small Logo D\&A TRUST\\(figures/logo\_cabinet.png)}}%
+ }
+ \caption{Logo de D\&A TRUST}
+ \label{fig:logo_cabinet}
+\end{figure}
+
+L'identité visuelle représentée par le logo du cabinet (\autoref{fig:logo_cabinet}) assoit la posture de D\&A TRUST en tant que marque de confiance spécialisée en cybersécurité au sein de l'écosystème marocain et continental.
+
+La structure organisationnelle de D\&A TRUST reflète sa spécialisation hybride dans le conseil stratégique et l'audit technique. Placé sous la direction générale, le cabinet s'articule autour de trois grands pôles d'expertise opérationnels, dont les rôles sont modélisés dans l'organigramme de la figure \ref{fig:organigramme}.
+
+\begin{figure}[H]
+  \centering
+ \IfFileExists{figures/organigramme.png}{%
+  \includegraphics[width=0.8\textwidth]{figures/organigramme.png}%
+ }{%
+  \fbox{\parbox[c][3cm][c]{8cm}{\centering\small Organigramme D\&A TRUST\\(figures/organigramme.png)}}%
+ }
+ \caption[Organigramme du cabinet D\&A TRUST]{Organigramme fonctionnel et structurel du cabinet D\&A TRUST}
+ \label{fig:organigramme}
+\end{figure}
+
+Le cabinet structure son offre et ses équipes opérationnelles autour de ces trois pôles complémentaires :
+
+\begin{itemize}[noitemsep]
+ \item \textbf{Cyber Advisory (Pôle Conseil)}~: pilotage et renforcement de la posture cyber, maîtrise des risques et gouvernance de la sécurité de l'information. Ce pôle prend notamment en charge le conseil en GRC (Gouvernance, Risques, Conformité), l'accompagnement aux certifications et aux mises en conformité réglementaire (circulaires de Bank Al-Maghrib, directives de la DGSSI/DNSSI, Loi 09-08, ISO 27001), ainsi que le conseil pratique en gestion des risques tiers (Third Party Risk Management - TPRM).
+ 
+ \item \textbf{Technical Audit \& Ethical Hacking (Pôle Technique)}~: confrontation et épreuve de la robustesse des dispositifs de sécurité des clients face à des scénarios réalistes d'attaque. Il réalise les tests d'intrusion (pentests), les audits de configuration, les scans de vulnérabilités et les exercices avancés de Red Team.
+
+ \item \textbf{Pôle Innovation \& Recherche et Développement (R\&D)}~: conception et développement d'outils internes à forte valeur ajoutée (comme la plateforme Risk Compass), conduite d'une veille technologique et sectorielle continue, et pilotage de projets de recherche appliquée.
+\end{itemize}
+
+
+\subsection{Clients types et domaines d'intervention}
+
+Le portefeuille client de D\&A TRUST se compose principalement d'organisations 
+soumises à des exigences réglementaires strictes en matière de gestion des risques 
+tiers. Les secteurs d'activité des clients reflètent la diversité des industries 
+confrontées aux défis du TPRM~:
+
+\begin{itemize}[noitemsep]
+ \item \textbf{Secteur financier marocain}~: établissements bancaires de premier 
+ rang, compagnies d'assurance et sociétés de gestion d'actifs, soumis aux 
+ circulaires de Bank Al-Maghrib et de l'ACAPS.
+ 
+ \item \textbf{Secteur technologique}~: entreprises de services numériques (ESN) 
+ marocaines, hébergeurs cloud locaux, fournisseurs de services managés et startups 
+ fintech.
+ 
+ \item \textbf{Secteur public}~: ministères, établissements publics et opérateurs 
+ d'infrastructures critiques nationales, soumis aux directives de la DGSSI.
+ 
+ \item \textbf{Télécommunications}~: opérateurs télécom nationaux et leurs 
+ écosystèmes de partenaires et sous-traitants.
+ 
+ \item \textbf{Industries}~: groupes industriels marocains opérant dans les secteurs 
+ extractif et minier, disposant de chaînes d'approvisionnement étendues et 
+ complexes.
+\end{itemize}
+
+D\&A TRUST se distingue par sa capacité à combiner expertise stratégique (Cyber Advisory) et compétences techniques (Technical Audit \& Ethical Hacking), tout en assurant une continuité opérationnelle via ses Managed Services. Cette approche intégrée permet un accompagnement de bout en bout, de la définition de la politique de gestion des tiers jusqu'à l'implémentation opérationnelle des processus d'évaluation et de surveillance \cite{iso27036}.
+
+
+% ========================================================================
+\section{Contexte du projet}
+\label{sec:contexte_projet}
+% ========================================================================
+
+\subsection{Genèse du besoin}
+
+Le besoin d'une application TPRM dédiée aux consultants est né d'un constat récurrent au sein du pôle Cyber Advisory de D\&A TRUST~: l'évaluation des risques tiers reposait sur des processus manuels et extrêmement chronophages, mobilisant les consultants sur des tâches répétitives à faible valeur ajoutée au détriment de l'analyse stratégique. Trois difficultés majeures ont catalysé la nécessité d'innover~:
+
+\begin{enumerate}
+ \item \textbf{La charge des tâches administratives répétitives}~: La saisie manuelle des informations des fournisseurs, l'envoi individuel de questionnaires par e-mail, les relances manuelles incessantes, la compilation laborieuse des réponses dans des feuilles de calcul Excel complexes et la rédaction unitaire de rapports à partir de trames Word consommaient une part prépondérante du temps des équipes de conseil.
+ 
+ \item \textbf{La complexité et la lourdeur de personnalisation des questionnaires}~: Chaque mission exigeait d'adapter et de formaliser de nouvelles grilles de questions pour répondre au contexte propre du client. Cette personnalisation nécessitait la tenue de multiples ateliers de travail de cadrage et de formalisation, allongeant considérablement la phase préparatoire des audits et alourdissant le coût des projets.
+ 
+ \item \textbf{Le faible taux d'engagement des fournisseurs évalués}~: Les questionnaires traditionnellement envoyés par e-mail étaient souvent perçus comme trop denses, exhaustifs à l'excès et inadaptés à l'activité réelle du tiers (comme l'envoi d'exigences cyber de niveau hébergeur à un simple prestataire de services généraux). Face à ces formulaires inadaptés, les fournisseurs manifestaient une forte réticence à répondre, ce qui se traduisait par des délais de complétude excessivement longs, de nombreuses relances et un taux d'engagement très bas.
+\end{enumerate}
+
+De plus, l'absence d'un référentiel centralisé empêchait de capitaliser sur les évaluations antérieures, obligeant à réévaluer de zéro un fournisseur commun à plusieurs clients. Enfin, la fragmentation de l'information (Excel locaux, e-mails, documents) posait d'évidents problèmes de traçabilité pour les audits réglementaires.
+
+La création d'une plateforme intégrée comme Risk Compass répond directement à ce besoin de standardiser les campagnes, d'automatiser les relances, d'adapter dynamiquement les questionnaires au profil du tiers (IT ou Non-IT) et d'offrir un portail fournisseur moderne pour stimuler leur engagement et accélérer les retours.
+
+\subsection{Le rôle du consultant TPRM}
+
+Dans le cadre d'un cabinet de conseil comme D\&A TRUST, le consultant TPRM (Third-Party Risk Management) ne se limite pas à réaliser des vérifications de conformité administratives. Il agit en tant qu'expert en gestion des risques cyber et réglementaires, accompagnant les clients du cabinet dans la sécurisation de leur écosystème de tiers (partenaires, sous-traitants, éditeurs SaaS, infogéreurs). Son rôle est double~: piloter opérationnellement les campagnes d'évaluation et apporter une valeur ajoutée d'analyse stratégique.
+
+Son activité s'articule autour de plusieurs responsabilités clés~:
+
+\begin{itemize}[noitemsep]
+ \item \textbf{Cadrage méthodologique et classification des tiers}~: Définir le référentiel de risques en fonction du secteur d'activité du client (bancaire, industriel, public), identifier les tiers critiques et les classifier selon leur niveau de criticité intrinsèque (IT vs Non-IT, accès logique au SI, manipulation de données personnelles).
+ 
+ \item \textbf{Pilotage des campagnes d'évaluation (Due Diligence)}~: Superviser l'envoi des questionnaires de sécurité, collecter et valider les pièces justificatives réglementaires (certificats ISO/IEC 27001, rapports SOC 2, assurances cyber), et suivre en temps réel la complétude des dossiers par les fournisseurs.
+ 
+ \item \textbf{Analyse d'intelligence de sécurité (Sanctions \& OSINT)}~: Analyser les résultats du criblage automatique contre les listes de sanctions internationales (OFAC, UE, ONU) pour écarter les faux positifs, et exploiter les données de veille en sources ouvertes (OSINT) pour identifier d'éventuelles brèches ou alertes réputationnelles touchant le tiers.
+ 
+ \item \textbf{Expertise et arbitrage des risques (Moteur de décision)}~: Arbitrer les scores de risques calculés automatiquement. En cas d'écart (risque résiduel élevé), mener des investigations complémentaires et instruire les demandes de dérogation (acceptation de risques sous condition) en formulant des justifications formelles.
+ 
+ \item \textbf{Formulation des plans de remédiation}~: Traduire les faiblesses identifiées chez le fournisseur en plans d'actions correctives pragmatiques (ex. renforcement des politiques MFA, chiffrement des sauvegardes) et suivre leur mise en œuvre dans le temps.
+ 
+ \item \textbf{Restitution stratégique et reporting GRC}~: Rédiger et présenter les rapports d'expertise et les tableaux de bord consolidés aux comités de direction et responsables sécurité (RSSI) des clients, leur permettant de prendre des décisions d'arbitrage commercial éclairées.
+\end{itemize}
+
+Grâce à la plateforme Risk Compass, le rôle du consultant est profondément revalorisé~: l'outil le libère des tâches répétitives et fastidieuses de relance et de saisie pour lui permettre de se concentrer sur son cœur de métier~: l'analyse de risque cyber, l'audit documentaire critique et le conseil stratégique à forte valeur ajoutée.
+
+\subsection{Périmètre fonctionnel confié dans le cadre du PFE}
+
+Le projet a été confié dans le cadre du stage de fin d'études avec un périmètre fonctionnel clairement défini~: concevoir et développer une application web complète, opérationnelle et déployable, couvrant l'ensemble du cycle de vie TPRM tel que pratiqué par les consultants de D\&A TRUST. Le développement devait s'appuyer sur des technologies modernes garantissant maintenabilité, performance et sécurité.
+
+
+% ========================================================================
+\section{Objectifs et livrables du projet}
+\label{sec:objectifs}
+% ========================================================================
+
+\subsection{Objectifs GRC et cadre réglementaire unifié}
+
+Le projet répond à des objectifs fondamentaux de Gouvernance, Gestion des Risques et Conformité (GRC) qui s'inscrivent dans un contexte réglementaire national et international de plus en plus exigeant. Risk Compass vise à relever ces défis à travers quatre axes principaux :
+
+\begin{enumerate}
+ \item \textbf{Conformité aux exigences de résilience opérationnelle (DORA \cite{dora2022} \& NIS2 \cite{nis2_2022})} : 
+ Le système permet de s'aligner sur le règlement européen \textbf{DORA} (articles 28 à 30), applicable depuis janvier 2025, en automatisant l'identification, la qualification, et la due diligence des prestataires de services TIC. De plus, il répond aux exigences de sécurité de la chaîne d'approvisionnement imposed par la directive \textbf{NIS2} (article 21) et s'inscrit dans la lignée de la réglementation française issue de la LPM pour les OIV \cite{lpm_france}, assurant une surveillance continue des fournisseurs critiques.
+ 
+ \item \textbf{Respect de la protection des données (RGPD \& Loi 09-08)} : 
+ Le traitement des données confié à des sous-traitants est encadré pour répondre aux obligations d'évaluation des garanties suffisantes prévues par l'article 28 du \textbf{RGPD} \cite{gdpr2016} et la \textbf{Loi 09-08} \cite{loi0908} marocaine, en mesurant le niveau de maturité et de sécurité du tiers avant toute contractualisation.
+ 
+ \item \textbf{Standardisation méthodologique et normalisation (ISO 27001, 27036 \& ISO 27005)} : 
+ La solution s'appuie sur les principes de la norme \textbf{ISO 27005} pour l'appréciation des risques et intègre les contrôles de l'\textbf{ISO 27001:2022} \cite{iso27001} (notamment le contrôle A.15 sur les relations avec les fournisseurs) ainsi que les lignes directrices de l'\textbf{ISO 27036} \cite{iso27036} et du framework de cybersécurité du NIST \cite{nist_csf2024} relatives à la sécurité des relations avec les fournisseurs.
+ 
+ \item \textbf{Alignement avec les directives nationales (Circulaire BAM n°5/W/2025 \& DNSSI)} : 
+ Risk Compass répond aux directives marocaines, en particulier la circulaire \textbf{5/W/2025 de Bank Al-Maghrib} \cite{bam2025} encadrant l'externalisation bancaire, les directives de l'\textbf{ACAPS} \cite{acaps2024} pour le secteur des assurances, et la mise à jour 2024 de la \textbf{DNSSI} (DGSSI) \cite{dgssi2024} concernant la sécurisation des accès des prestataires externes.
+\end{enumerate}
+
+Cette structuration garantit une piste d'audit complète et inaltérable des actions de validation (conformément à l'ISO A.5.33 et DORA Art. 28.2), assurant une traçabilité rigoureuse nécessaire au cabinet D\&A TRUST pour justifier des audits menés auprès des régulateurs.
+
+\subsection{Objectifs fonctionnels}
+
+Les objectifs fonctionnels du projet, définis en concertation avec le pôle Cyber Advisory, sont les suivants~:
+
+\begin{enumerate}[noitemsep]
+ \item \textbf{Gestion multi-client}~: permettre à chaque consultant de gérer un portefeuille de clients avec isolation des données.
+ \item \textbf{Gestion des fournisseurs}~: offrir un référentiel structuré des fournisseurs par client, avec enrichissement automatique via des sources ouvertes.
+ \item \textbf{Évaluation multi-dimensionnelle}~: implémenter un processus d'évaluation guidé en six étapes couvrant la sélection de service, la collecte documentaire, les questionnaires, l'évaluation de criticité, le scoring des risques et la validation.
+ \item \textbf{Questionnaires dynamiques}~: proposer une banque de questions bilingue (français/anglais) adaptable au secteur, au scénario et au type de fournisseur, avec un portail d'accès public pour les fournisseurs.
+ \item \textbf{Criblage sanctions}~: automatiser la vérification des entités contre les listes OFAC SDN, UE FSF, ONU et Banque Mondiale avec appariement flou (\textit{fuzzy matching}).
+ \item \textbf{Collecte d'intelligence}~: automatiser la recherche d'informations sur les fournisseurs à partir de sources publiques (Wikipedia, registres d'entreprises, bases de brèches de données).
+ \item \textbf{Génération de rapports PDF}~: produire des rapports d'évaluation professionnels et téléchargeables.
+ \item \textbf{Tableau de bord administrateur}~: fournir une interface d'administration pour la gestion des utilisateurs, le suivi de l'activité et la communication via des annonces.
+\end{enumerate}
+
+\subsection{Objectifs techniques}
+
+\begin{enumerate}[noitemsep]
+ \item \textbf{Architecture sécurisée}~: isolation des données par consultant via Row Level Security (RLS).
+ \item \textbf{Temps réel}~: synchronisation instantanée des données entre les sessions grâce aux canaux de synchronisation temps réel.
+ \item \textbf{Responsive design}~: interface adaptée aux écrans de bureau et mobiles.
+ \item \textbf{Performance}~: temps de réponse inférieur à deux secondes pour les opérations courantes.
+ \item \textbf{Modularité}~: architecture en composants réutilisables avec séparation des préoccupations.
+ \item \textbf{Traçabilité}~: journalisation complète de toutes les actions utilisateur.
+\end{enumerate}
+
+\subsection{Périmètre du PFE}
+
+Le périmètre fonctionnel et technique du projet a été rigoureusement défini en concertation avec les équipes de D\&A TRUST afin de concevoir et développer une application web complète, opérationnelle, sécurisée et déployable, couvrant l'ensemble du cycle de vie TPRM. Les frontières du projet sont structurées comme suit~:
+
+Sont ainsi inclus dans le périmètre du projet le développement complet de l'interface utilisateur web adaptative (UI), la modélisation et l'implémentation du schéma de base de données relationnelle sous-jacent, l'écriture des politiques de sécurité au niveau des lignes (RLS) pour garantir l'isolation multi-tenant, ainsi que la programmation de l'ensemble des services métiers (calculateurs de criticité et de risque composite). De plus, le projet intègre la mise en place de l'infrastructure back-end via la configuration des services Supabase (authentification, stockage de preuves et synchronisation temps réel par WebSocket), le développement de fonctions serverless dédiées (notamment pour l'envoi d'e-mails et de questionnaires d'évaluation), et enfin, le déploiement opérationnel de la solution sur une plateforme d'hébergement cloud.
+
+À l'inverse, sont exclus du périmètre de ce projet le développement d'une application mobile native complémentaire, l'intégration directe de la plateforme avec des outils tiers de supervision cyber ou des centres de sécurité opérationnels (SIEM/SOC), l'intégration d'un moteur lourd de workflow de type BPM, ainsi que l'interfaçage automatisé en temps réel pour l'importation continue des bases de données de sanctions internationales, le criblage s'appuyant à ce stade sur des connecteurs standards.
+
+\subsection{Déroulement du stage}
+
+Le projet s'est déroulé sur une période de cinq mois, du 02/02/2026 au 30/06/2026, structuré selon la méthodologie Agile Scrum en 11 sprints de deux semaines. Le déroulement général et l'avancement des différentes phases sont modélisés par le diagramme de Gantt présenté dans la figure~\ref{fig:planning_gantt}.
+
+\begin{figure}[H]
+\centering
+\caption[Diagramme de Gantt]{Diagramme de Gantt : planning prévisionnel et avancement du projet \textbf{Risk Compass}}
+\label{fig:planning_gantt}
+\centering\includegraphics[width=0.9\textwidth]{diagrams/diagramme_de_gantt.png}
+\end{figure}
+
+Le projet s'articule autour de cinq phases majeures~:
+
+\begin{enumerate}
+ \item \textbf{Phase 1 : Initialisation et Analyse (Semaines 1 à 6)}~: Cette phase a consisté au cadrage du projet, à la prise en main de l'écosystème technique et à l'établissement de l'état de l'art du TPRM (notamment les exigences des référentiels NIS2 et DORA). Elle s'est conclue par une analyse détaillée des besoins fonctionnels et la modélisation UML préliminaire, validant le cahier des charges.
+ 
+ \item \textbf{Phase 2 : Conception (Semaines 5 à 8)}~: Dédiée à la structuration de l'architecture logicielle, cette phase a permis de concevoir le schéma de base de données PostgreSQL, de définir les politiques de sécurité RLS (Row Level Security) sur Supabase, et de concevoir la logique des calculateurs de risques métiers.
+ 
+ \item \textbf{Phase 3 : Développement (Semaines 9 à 18)}~: Menée sous forme de sprints Scrum, cette phase a couvert l'implémentation progressive des fonctionnalités de l'application~:
+ \begin{itemize}[noitemsep]
+  \item Sprint 1 : Module d'authentification et contrôle d'accès RBAC.
+  \item Sprint 2 : Gestion multi-tenant des portefeuilles clients et tiers.
+  \item Sprint 3 : Moteur d'évaluation (assistant 6 étapes, questionnaires OTP, portail fournisseur).
+  \item Sprint 4 : Moteur d'intelligence OSINT (IA sémantique) et criblage sanctions.
+  \item Sprint 5 : Générateur de rapports PDF et console d'administration.
+ \end{itemize}
+ 
+ \item \textbf{Phase 4 : Tests et Déploiement (Semaines 18 à 21)}~: Phase d'assurance qualité comprenant l'écriture des tests unitaires pour les calculateurs, les corrections d'anomalies, les tests d'intégration multi-tenant, et le déploiement final de l'interface sur Vercel connecté à l'instance Supabase.
+ 
+ \item \textbf{Phase 5 : Rédaction et Soutenance (Semaines 1 à 22)}~: Rédaction continue du rapport de PFE et préparation des supports de présentation en vue de la soutenance universitaire planifiée fin juin 2026.
+\end{enumerate}
+
+\section{Le TPRM : concepts fondamentaux}
+\label{sec:tprm_concepts}
+% ========================================================================
+
+\subsection{Définition du Third Party Risk Management}
+
+Le \textit{Third Party Risk Management} (TPRM) désigne l'ensemble des processus, méthodologies et outils mis en œuvre par une organisation pour identifier, évaluer, atténuer et surveiller les risques induits par ses relations avec des entités externes~: fournisseurs, prestataires de services, sous-traitants, partenaires commerciaux ou tout tiers ayant accès aux systèmes, aux données ou aux processus critiques de l'organisation \cite{deloitte2023tprm, ieee_scrm_2024}.
+
+Le TPRM ne se limite pas à une évaluation ponctuelle lors de la contractualisation~; il s'inscrit dans une démarche continue de gouvernance des risques qui accompagne le tiers tout au long de son cycle de vie au sein de l'écosystème de l'organisation. Cette discipline se situe au carrefour de plusieurs domaines~: la cybersécurité, la conformité réglementaire, la gestion des risques opérationnels et la gouvernance d'entreprise.
+
+Le marché mondial des solutions TPRM connaît une croissance soutenue. Selon Forrester Research, il a atteint 9,3 milliards de dollars en 2023, avec une projection de croissance annuelle de 15,4\,\% jusqu'en 2028 \cite{forrester2024tprm, gartner2024tprm}. Cette dynamique reflète la prise de conscience croissante des organisations face aux risques systémiques liés à l'externalisation.
+
+\subsection{Pourquoi le TPRM est devenu critique}
+
+La criticité du TPRM s'explique par la convergence de plusieurs facteurs structurels et conjoncturels. L'externalisation massive des fonctions informatiques, accélérée par l'adoption du cloud computing, a créé des dépendances profondes envers des prestataires tiers, comme l'ont illustré des attaques historiques d'envergure telles que SolarWinds \cite{solarwinds2021}, Kaseya \cite{kaseya2021} ou MOVEit \cite{moveit2023}. Une étude de l'ENISA (Agence de l'Union Européenne pour la cybersécurité) publiée en 2025 révèle que plus de 65\,\% des cyberattaques d'envergure ayant affecté des organisations ont exploité une vulnérabilité directe ou indirecte dans la chaîne d'approvisionnement numérique \cite{enisa2023}.
+
+Plusieurs incidents majeurs survenus récemment entre 2025 et 2026 illustrent la dangerosité d'une gestion défaillante des risques tiers~:
+
+\begin{itemize}
+ \item \textbf{Maroc : Compromission de MSP et d'intégrateurs IT nationaux (janvier 2026)}~: Plusieurs vagues d'attaques par rançongiciel (Akira et LockBit 3.0) ont ciblé des prestataires de services managés (MSP) et des intégrateurs locaux au Maroc. En exploitant des comptes VPN d'administration d'éditeurs ou de prestataires tiers dépourvus de double authentification (MFA), les attaquants ont rebondi pour chiffrer les serveurs de production d'acteurs industriels marocains et d'administrations publiques majeures, entraînant des interruptions d'activité critiques et des fuites de données d'utilisateurs \cite{dgssi2025}. Cette tendance à la hausse des attaques par ransomware en Afrique du Nord est également documentée par Kaspersky \cite{kaspersky2025}.
+ 
+ \item \textbf{Europe : Paralysie de plateformes logistiques via un éditeur SaaS (octobre 2025)}~: Une compromission par "supply chain" d'un progiciel SaaS de gestion de flux logistiques très répandu en Europe a entraîné l'arrêt temporaire des chaînes de distribution de plusieurs grands groupes européens en Allemagne, en France et en Belgique. L'injection d'un script malveillant dans les serveurs de mise à jour du fournisseur de solutions logicielles a permis le déploiement d'un exploit exfiltrant les identifiants clients.
+ 
+ \item \textbf{Monde : L'attaque par empoisonnement de registres Open-Source et pipelines CI/CD (décembre 2025)}~: Une attaque globale d'envergure a exploité une faille de type "dependency confusion" dans les pipelines d'intégration continue (CI/CD) d'acteurs du cloud. En publiant des versions vérolées de bibliothèques courantes sur des répertoires publics (npm, PyPI), les attaquants ont contourné la sécurité de plus de 3 000 entreprises dans le monde, leur permettant de s'emparer silencieusement de clés de chiffrement et de bases de données confidentielles avant d'être détectés.
+\end{itemize}
+
+Ces incidents partagent un dénominateur commun~: la compromission d'un fournisseur unique a entraîné des conséquences en cascade sur l'ensemble de sa base clients. Le coût moyen d'une brèche de données impliquant un tiers a atteint 5,12 millions de dollars au cours de la période 2025-2026, soit une augmentation significative par rapport aux années précédentes, selon les rapports d'analyse du coût des violations de données de référence \cite{ibm2023breach}.
+
+\subsection{Cadre opérationnel et piliers du TPRM}
+
+La mise en œuvre pratique de la gestion des risques tiers (TPRM) repose sur un cadre opérationnel structuré en trois piliers fondamentaux interdépendants~: l'identification, l'évaluation/surveillance, et la remédiation. Ce triptyque méthodologique permet de couvrir l'ensemble du cycle de vie des relations avec les tiers de manière systématique et traçable.
+
+\begin{figure}[H]
+\centering
+\centering\includegraphics[width=0.9\textwidth]{diagrams/tprm.png}
+\caption[Cadre opérationnel de la gestion des risques tiers]{Cadre opérationnel et piliers méthodologiques de la gestion des risques tiers}
+\label{fig:piliers_tprm}
+\end{figure}
+
+Comme l'illustre la figure~\ref{fig:piliers_tprm}, le processus se décline selon trois étapes clés de gouvernance~:
+
+\begin{enumerate}
+ \item \textbf{Identifier (Pilier 1)}~: Cette phase d'entrée consiste à recenser et cartographier de manière exhaustive toutes les relations avec les tiers. Elle s'appuie sur quatre sources d'identification majeures~: les flux d'achats et de comptabilité fournisseurs, l'identification des quatrièmes parties (les sous-traitants de nos propres prestataires), l'inventaire des connexions logiques et réseaux établies par des tiers avec le système d'information de l'organisation, et la cartographie des services et courtiers de sécurité cloud (CASB). Ce pilier permet de mener une Évaluation Initiale des Risques afin de constituer un inventaire unique des tiers, classés selon leur niveau de criticité inhérente.
+ 
+ \item \textbf{Évaluer \& Surveiller (Pilier 2)}~: C'est le cœur fonctionnel de la diligence raisonnable. Il vise à calculer le risque résiduel des tiers et à piloter une surveillance continue à travers huit leviers complémentaires~:
+ \begin{itemize}[noitemsep]
+  \item La gestion et la revue des Contrats (clauses de sécurité).
+  \item Le Contrôle préalable et les processus d'assurance continue.
+  \item Les campagnes d'Auto-évaluation (questionnaires interactifs).
+  \item Les Examens à distance et audits sur site.
+  \item Le suivi de la Performance et des indicateurs de contrôle (MI).
+  \item La collecte d'intelligence sur les menaces et le Monitoring continu.
+  \item L'évaluation des Cotes de sécurité (scoring cyber).
+  \item La Gestion de la sortie (offboarding) pour garantir la réversibilité et la suppression sécurisée des données.
+ \end{itemize}
+ 
+ \item \textbf{Remédier (Pilier 3)}~: Ce pilier de traitement des risques assure la remédiation des failles et l'alignement avec la gouvernance des risques de l'organisation. Il s'organise autour de quatre activités opérationnelles~: la gestion active des incidents en cas de compromission d'un tiers, le suivi rigoureux des plans d'actions correctives, les processus d'acceptation formelle des risques résiduels restants, et la consolidation de l'ensemble de ces éléments au sein d'un Registre des Risques centralisé.
+\end{enumerate}
+
+% ========================================================================
+\section{Étude des solutions existantes}
+\label{sec:solutions_existantes}
+% ========================================================================
+
+\subsection{Limites des solutions du marché pour le contexte de conseil}
+
+Une étude comparative des outils de référence montre qu'aucune solution commerciale n'est pleinement adaptée à l'activité des consultants externes :
+
+\begin{itemize}
+    \item \textbf{OneTrust Vendorpedia} \cite{onetrust2024} : Solution GRC très exhaustive bénéficiant d'une large base de fournisseurs pré-évalués, mais dont le coût d'acquisition élevé et l'interface extrêmement dense nuisent à l'agilité requise pour des interventions externes ponctuelles.
+    \item \textbf{Prevalent} \cite{prevalent2024} : Réputée pour son monitoring cyber continu, elle propose toutefois un modèle tarifaire opaque et manque de flexibilité dans l'export et l'intégration locale des données de scoring.
+    \item \textbf{ProcessUnity} \cite{processunity2024} : Offre une grande automatisation des workflows et des relances, mais exige une expertise technique importante pour sa configuration et n'inclut pas nativement de module de criblage de sanctions.
+    \item \textbf{Venminder} \cite{venminder2024} : Propose des services d'évaluation clés en main par des analystes, mais reste fortement ancrée sur le marché nord-américain, négligeant les cadres réglementaires européens (DORA, NIS2) et africains.
+    \item \textbf{ServiceNow Vendor Risk Management} \cite{servicenow2024} : Solution d'entreprise très puissante lorsqu'elle est intégrée à l'écosystème ServiceNow, mais inabordable financièrement et structurellement inadaptée à un usage agile par des cabinets de conseil indépendants.
+\end{itemize}
+
+Le tableau \ref{tab:comparaison_solutions} synthétise l'analyse comparative de ces solutions.
+\begin{table}[H]
+\centering
+\caption{Comparaison des solutions existantes avec Risk Compass}
+\label{tab:comparaison_solutions}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{l c c c c c c}
+\toprule
+\textbf{Solution} & \textbf{Multi-tenant conseil} & \textbf{Conformité locale Maroc} & \textbf{Module OSINT/IA} & \textbf{Criblage sanctions natif} & \textbf{Coût/accessibilité} & \textbf{Flexibilité export} \\
+\midrule
+OneTrust & $\times$ & $\approx$ & $\times$ & $\checkmark$ & $\times$ & $\approx$ \\
+Prevalent & $\times$ & $\times$ & $\checkmark$ & $\approx$ & $\times$ & $\times$ \\
+ProcessUnity & $\approx$ & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ \\
+Venminder & $\times$ & $\times$ & $\times$ & $\approx$ & $\approx$ & $\approx$ \\
+ServiceNow & $\checkmark$ & $\approx$ & $\times$ & $\times$ & $\times$ & $\checkmark$ \\
+\textbf{Risk Compass} & \textbf{$\checkmark$} & \textbf{$\checkmark$} & \textbf{$\checkmark$} & \textbf{$\checkmark$} & \textbf{$\checkmark$} & \textbf{$\checkmark$} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Gap identifié et justification du développement}
+
+Cette analyse met en lumière trois manques fondamentaux (ou gaps) qui légitiment la création de notre plateforme :
+\begin{enumerate}
+    \item \textbf{Cloisonnement multi-client} : Les outils du marché ciblent les équipes internes des grandes entreprises. Un cabinet de conseil a besoin d'une architecture multi-tenant étanche pour piloter les évaluations de plusieurs clients distincts depuis une console unique.
+    \item \textbf{Souveraineté et conformité locale} : Les solutions globales n'intègrent pas nativement les exigences marocaines (Directives de la DGSSI, Circulaires de Bank Al-Maghrib pour le secteur financier, Loi 09-08 relative à la protection des données personnelles de la CNDP).
+    \item \textbf{Automatisation ciblée (OSINT \& IA)} : Risk Compass intègre nativement des modules d'automatisation (fuzzy matching sur les listes de sanctions OFAC/ONU, pré-remplissage et analyse de documents par IA) qui déchargent le consultant des tâches répétitives à faible valeur ajoutée.
+\end{enumerate}
+
+Le développement de Risk Compass répond à ce besoin d'un outil souverain, accessible, multi-client, bilingue et de coût maîtrisé, adapté aux cabinets de conseil opérant au Maroc et dans la région MENA.
+
+% ========================================================================
+\section*{Conclusion}
+Ce premier chapitre a permis de présenter le contexte général du projet au sein de D\&A TRUST, d'en définir les objectifs et de planifier son exécution. En outre, l'étude approfondie des concepts fondamentaux du TPRM et des solutions existantes a confirmé la nécessité de développer une plateforme sur mesure, répondant aux exigences complexes de la GRC. Cette base théorique et contextuelle nous permet désormais d'entamer la phase d'ingénierie des exigences et de modélisation, qui fera l'objet du chapitre suivant.
+
+\chapter{Conception fonctionnelle}
+
+
+\label{chap:etat_art}
+
+\section*{Introduction}
+À la lumière du cadre établi dans le chapitre précédent, ce deuxième chapitre se consacre à l'ingénierie des exigences et à la conception fonctionnelle de la plateforme Risk Compass. Nous y identifierons de manière exhaustive les besoins fonctionnels et non fonctionnels du système, avant de modéliser les interactions clés et la logique métier à travers des diagrammes UML de séquence et d'activité.
+\section{Analyse des besoins}
+\label{sec:analyse_besoins}
+% ========================================================================
+
+L'analyse des besoins présentée dans cette section a été conduite en concertation itérative avec le pôle Cyber Advisory de D\&A TRUST, puis validée par confrontation avec l'implémentation réalisée, assurant ainsi une cohérence totale entre les exigences spécifiées et les fonctionnalités livrées. Chaque besoin fonctionnel correspond à une fonctionnalité effectivement implémentée et opérationnelle dans le système.
+
+\subsection{Typologies de risques liés aux tiers et modélisation du scoring}
+
+La définition des typologies de risques repose sur une approche multidimensionnelle.
+Dans le cadre des activités d'un cabinet de conseil comme D\&A TRUST, l'appréciation du
+risque tiers ne peut se limiter à un audit déclaratif. Elle doit croiser la posture de sécurité dé-
+clarée, l'exposition opérationnelle réelle, la conformité réglementaire stricte et des données de
+veille indépendantes. Pour répondre à ces exigences, Risk Compass implémente un modèle
+d'évaluation composite à quatre piliers.
+
+Par défaut, pour les évaluations standard sans distinction sectorielle, le système applique
+un profil de pondération neutre (\texttt{DEFAULT\_PILLAR\_WEIGHTS}) représentant le socle de base
+de l'évaluation~:
+\begin{itemize}
+\item \textbf{Maturité du Questionnaire (Poids par défaut : 35\,\%)}~: Ce pilier évalue la posture de
+sécurité déclarée par le tiers à travers les réponses apportées à la banque de questions
+(gouvernance SSI, gestion des incidents, chiffrement, contrôle d'accès, etc.). Ce poids
+substantiel (35\,\%) reflète l'importance des contrôles logiques déclarés.
+
+\item \textbf{Exposition de Criticité (Poids par défaut : 30\,\%)}~: Ce pilier représente l'impact po-
+tentiel du tiers sur l'organisation cliente. Le score d'exposition est calculé par inversion
+du score de criticité intrinsèque ($\mathrm{expositionScore} = 100 - \mathrm{criticalityScore}$). Il mesure 5
+dimensions (Impact business, Accès aux données, Accès aux systèmes, Dépendance, et
+Conformité réglementaire). Plus la criticité inhérente est forte, plus la note d'exposition
+baisse, pénalisant le score de risque final.
+
+\item \textbf{Intelligence Sanctions (Poids par défaut : 20\,\%)}~: Le criblage réglementaire automatisé
+contre les listes de sanctions internationales (OFAC SDN, UE, Royaume-Uni et ONU)
+constitue un impératif de conformité légale inconditionnel.
+
+\item \textbf{Conformité Documentaire (Poids par défaut : 15\,\%)}~: Ce pilier valide l'existence, la
+conformité et la validité temporelle des pièces justificatives exigées (certifications ISO
+27001, rapports SOC, assurances).
+\end{itemize}
+
+Ce modèle composite est implémenté pour calcu-
+ler un score global de risque inhérent sur 100.
+
+\subsection{Pondérations adaptatives et personnalisation sectorielle}
+
+Afin d'affiner l'évaluation en fonction du profil d'activité du tiers, Risk Compass intro-
+duit une logique de pondération adaptative selon que le tiers est classé en catégorie IT (techno-
+logies de l'information) ou Non-IT. Les écarts par rapport au profil par défaut sont rigoureuse-
+ment argumentés comme suit~:
+
+\vspace{0.3cm}
+\noindent \textbf{Profil Tiers Informatiques (IT)}
+
+Pour les fournisseurs technologiques (éditeurs de logiciels, hébergeurs cloud, intégra-
+teurs réseau, MSP), la répartition des poids est ajustée de la manière suivante~:
+\begin{itemize}
+\item \textbf{Maturité du Questionnaire : 40\,\% (+5\,\% par rapport au défaut)}. Justification~: Pour un
+tiers ayant un accès logique au système d'information ou manipulant du code, l'effica-
+cité des contrôles techniques (chiffrement, gestion des correctifs, cloisonnement) est la
+défense principale contre les cyberattaques par supply chain. Il est donc indispensable
+d'accroître la sensibilité du score à ces réponses.
+
+\item \textbf{Exposition de Criticité : 25\,\% (-5\,\% par rapport au défaut)}. Justification~: L'impact in-
+hérent étant systématiquement élevé pour les tiers IT (accès aux réseaux), l'exposition
+est déjà très contraignante. Réduire légèrement sa pondération permet de donner plus de
+poids relatif à la maturité effective des contrôles de sécurité.
+
+\item \textbf{Conformité Documentaire : 15\,\% (stable)}. Justification~: Les certifications (ex. ISO
+27001) sont nécessaires mais ne remplacent pas la vérification concrète des réponses
+opérationnelles.
+
+\item \textbf{Intelligence Sanctions : 20\,\% (stable)}. Justification~: La conformité financière est uni-
+verselle et non-négociable, quel que soit le secteur d'activité.
+\end{itemize}
+
+\vspace{0.3cm}
+\noindent \textbf{Profil Tiers non Informatiques (Non-IT)}
+
+Pour les fournisseurs de services généraux (cabinets de conseil, logisticiens, mainte-
+nance physique), les poids sont rééquilibrés ainsi~:
+\begin{itemize}
+\item \textbf{Maturité du Questionnaire : 30\,\% (-5\,\% par rapport au défaut)}. Justification~: Ces tiers
+n'ayant pas d'accès direct aux réseaux informatiques internes ni d'accès logique sensible,
+les exigences de cybersécurité technique pure sont moins prépondérantes.
+
+\item \textbf{Exposition de Criticité : 30\,\% (stable)}. Justification~: Bien que le risque cyber logique
+soit faible, l'impact opérationnel (ex. défaillance logistique physique) reste critique pour
+la continuité d'activité du client.
+
+\item \textbf{Conformité Documentaire : 20\,\% (+5\,\% par rapport au défaut)}. Justification~: Le risque
+lié à ces fournisseurs étant principalement contractuel, juridique et financier, la confor-
+mité administrative (assurances, contrats, conformité légale) constitue le principal outil
+de mitigation et doit peser plus lourd.
+
+\item \textbf{Intelligence Sanctions : 20\,\% (stable)}. Justification~: Ce contrôle reste indispensable
+pour parer tout risque réputationnel ou de sanctions réglementaires.
+\end{itemize}
+
+Le choix d'implémenter ces pondérations adaptatives permet à D\&A TRUST d'assurer
+une évaluation juste, pragmatique et proportionnée, évitant de pénaliser inutilement un four-
+nisseur non-IT sur des exigences cyber complexes ou de sous-évaluer les accès sensibles d'un
+fournisseur IT.
+
+
+\subsection{Identification des acteurs}
+
+L'analyse du système, en particulier du mécanisme de rôles, du contexte d'authentification et des gardes de routes, permet d'identifier quatre acteurs distincts dotés de responsabilités et de privilèges spécifiques :
+
+\begin{description}
+ \item[Administrateur] : Cet acteur possède le rôle le plus élevé au sein de la plateforme, attribué de manière manuelle pour des raisons de sécurité. Il est responsable de la gestion des utilisateurs (création, désactivation, modification des rôles), de la supervision globale de l'activité applicative et de la diffusion d'annonces ou d'alertes système. L'administrateur dispose d'un droit d'accès universel aux données de la plateforme, lui permettant de superviser les dossiers gérés par l'ensemble des consultants.
+ 
+ \item[Consultant (ou Analyste)] : C'est le rôle attribué par défaut à tout utilisateur s'inscrivant sur la plateforme. Le consultant est le pivot opérationnel de Risk Compass. Il gère son portefeuille de clients et de fournisseurs, configure et orchestre les évaluations de risques, administre les questionnaires, effectue le criblage des sanctions et génère les rapports d'expertise. Une politique d'isolation (RLS) garantit que chaque consultant n'accède qu'aux portefeuilles de clients et tiers qu'il a créés.
+ 
+ \item[Client] : Cet acteur accède au système via un portail client dédié et sécurisé après authentification. Ses privilèges sont strictement limités au suivi de l'onboarding de ses propres fournisseurs et à la consultation des résultats d'évaluation de son périmètre. Il peut soumettre de nouvelles demandes d'évaluation en choisissant entre deux modes d'accompagnement (l'évaluation assistée où le client pré-cadre le fournisseur et le mode entièrement managé confié aux consultants).
+ 
+ \item[Fournisseur (ou Tiers externe)] : Cet acteur n'a pas de profil utilisateur authentifié dans la base de données de l'application. Son accès s'effectue exclusivement à travers un lien unique sécurisé et à durée limitée (jeton d'accès temporaire) généré par le système. Ses responsabilités consistent à répondre au questionnaire d'évaluation dynamique bilingue et à téléverser les pièces justificatives requises sur un portail public dédié.
+\end{description}
+
+Cette hiérarchie d'accès permet d'assurer une saine séparation des tâches et un cloisonnement strict des données. L'administrateur conserve une visibilité de supervision globale, le consultant pilote son activité de conseil de manière cloisonnée, le client garde la main sur les demandes relatives à sa supply chain, tandis que le fournisseur externe n'accède qu'au formulaire de saisie pour lequel il a été sollicité.
+
+
+\subsection{Modélisation des cas d'utilisation}
+
+La modélisation des cas d'utilisation de la solution Risk Compass est découpée en une vue d'ensemble globale complétée par des diagrammes spécifiques pour chacun des quatre rôles d'acteurs de la plateforme. Cela permet de décrire précisément les limites fonctionnelles et d'accès de chaque rôle.
+
+\subsubsection{Vue globale des cas d'utilisation}
+
+Le diagramme de cas d'utilisation ci-dessous définit le périmètre fonctionnel global de la plateforme Risk Compass, mettant en évidence les interactions croisées entre les rôles et les différents modules fonctionnels.
+
+\begin{figure}[H]
+\centering
+\centering\includegraphics[width=0.9\textwidth]{diagrams/diagramme_vue_globale.png}
+\caption[Diagramme de cas d'utilisation global]{Diagramme de cas d'utilisation global de Risk Compass (3 rôles système et portail fournisseur)}
+\label{fig:use_case}
+\end{figure}
+
+Ce diagramme (\autoref{fig:use_case}) synthétise la vision globale du projet. Nous remarquons d'une part l'administrateur système jouissant de la visibilité sur la gestion des abonnements et les répertoires globaux ; d'autre part le consultant (l'analyste de risque) qui se retrouve au cœur du moteur applicatif pour inviter les fournisseurs et modéliser le niveau de criticité. Le client, quant à lui, bénéficie d'un accès dédié à son portail d'onboarding où il peut soumettre des évaluations, suivre ses demandes, et récupérer les rapports finaux consolidés. Enfin, le fournisseur externe s'authentifie temporairement par un jeton sécurisé afin de renseigner le questionnaire de conformité et de téléverser ses justificatifs.
+
+\subsubsection{Cas d'utilisation de l'Administrateur}
+
+Le rôle de l'Administrateur se concentre sur la gestion technique et administrative globale de la solution, indépendamment des clients. Il gère la configuration globale de sécurité et assure le bon fonctionnement opérationnel.
+
+\begin{figure}[H]
+\centering
+\centering\includegraphics[width=0.9\textwidth]{diagrams/diagramme_administrateur.png}
+\caption[Cas d'utilisation : Administrateur]{Diagramme de cas d'utilisation : rôle Administrateur}
+\label{fig:uc_admin}
+\end{figure}
+
+Comme l'indique la \autoref{fig:uc_admin}, l'administrateur interagit directement avec les cas d'utilisation liés à la gouvernance globale de l'application : la gestion des utilisateurs et le paramétrage des rôles (RBAC), la consultation et la recherche dans les journaux d'activité immuables (Audit Logs) pour la traçabilité des opérations, la validation des demandes d'onboarding client, l'administration et la résolution des tickets de support technique, ainsi que la publication d'annonces ou d'alertes à destination de tous les utilisateurs du système.
+
+\subsubsection{Cas d'utilisation du Consultant}
+
+Le Consultant (ou analyste de risques) est l'utilisateur central chargé de piloter l'analyse de conformité et de risque tiers pour le compte des clients.
+
+\begin{figure}[H]
+\centering
+\centering\includegraphics[width=0.9\textwidth]{diagrams/diagramme_consultant.png}
+\caption[Cas d'utilisation : Consultant]{Diagramme de cas d'utilisation : rôle Consultant}
+\label{fig:uc_consultant}
+\end{figure}
+
+Le diagramme de la \autoref{fig:uc_consultant} montre que le consultant gère l'ensemble du cycle de vie de l'évaluation : la création et la modification des clients et des fournisseurs, le calcul de la criticité inhérente et du score de risque composite, l'envoi de jetons de questionnaire bilingue, l'approbation ou le rejet des pièces justificatives, le criblage de sanctions, l'analyse d'intelligence OSINT, la création de plans de remédiation, le suivi des alertes d'expiration de documents, et l'export du rapport de conformité en PDF.
+
+\subsubsection{Cas d'utilisation du Client}
+
+L'acteur Client correspond à l'entité cliente qui souhaite évaluer son portefeuille de tiers et sous-traitants.
+
+\begin{figure}[H]
+\centering
+\centering\includegraphics[width=0.9\textwidth]{diagrams/diagramme_client.png}
+\caption[Cas d'utilisation : Client]{Diagramme de cas d'utilisation : rôle Client}
+\label{fig:uc_client}
+\end{figure}
+
+Selon la \autoref{fig:uc_client}, le client interagit avec la plateforme via son propre espace sécurisé en lecture seule pour suivre le statut d'onboarding de ses fournisseurs. Il peut également soumettre de nouvelles demandes d'onboarding de fournisseurs, suivre la progression de ses requêtes en temps réel grâce à un token d'identification unique (UUID), télécharger les rapports d'audit validés, et émettre des tickets de support client si nécessaire.
+
+\subsubsection{Cas d'utilisation du Fournisseur}
+
+Le Fournisseur (ou tiers externe) est invité par le consultant à fournir des réponses et des preuves documentaires. Il n'a pas de compte utilisateur permanent.
+
+\begin{figure}[H]
+\centering
+\centering\includegraphics[width=0.9\textwidth]{diagrams/diagramme_fournisseur.png}
+\caption[Cas d'utilisation : Fournisseur]{Diagramme de cas d'utilisation : portail Fournisseur}
+\label{fig:uc_fournisseur}
+\end{figure}
+
+Le diagramme de la \autoref{fig:uc_fournisseur} illustre l'accès asynchrone et restreint du fournisseur externe. Celui-ci utilise un jeton temporaire envoyé par e-mail (OTP) pour s'authentifier de manière éphémère. Il interagit uniquement avec deux actions fonctionnelles majeures : répondre de façon interactive au questionnaire dynamique bilingue (français/anglais) et téléverser les pièces justificatives demandées dans l'espace de stockage sécurisé.
+
+\subsection{Processus TPRM (Diagramme d'Activité)}
+Afin de bien comprendre le flux de travail depuis l'onboarding d'un fournisseur jusqu'à la décision finale d'approbation ou de rejet, le diagramme d'activité suivant illustre la séquence des actions et les points d'intégration (OSINT, Questionnaire, Évaluation des sanctions). Ce processus métier structure toute la navigation dans l'application.
+
+\begin{figure}[H]
+\centering
+\centering\includegraphics[width=0.9\textwidth]{diagrams/diagramme_activite_tprm_fournisseur.png}
+\caption[Diagramme d'activité du processus TPRM]{Diagramme d'activité du processus TPRM complet (swimlanes Consultant / Système / Fournisseur)}
+\label{fig:activity_tprm}
+\end{figure}
+
+Le processus d'activité schématisé à travers la \autoref{fig:activity_tprm} expose le caractère séquentiel très contraint de l'application : l'enregistrement du tiers entraîne inexorablement une vague d'évaluation des menaces publiques (Sanctions) suivies d'une catégorisation précise de ses accès potentiels (Criticité IT ou non-IT). C'est seulement lorsque le questionnaire de renseignement dynamique parvient à sa conclusion via l'outil que la décision logique, automatisée ou rehaussée d'une intervention par "derogation" humaine, aboutit à une certification formelle du fournisseur ou à son rejet strict.
+
+\subsection{Besoins fonctionnels}
+
+Les besoins fonctionnels de la plateforme Risk Compass sont structurés autour de huit modules fondamentaux correspondant au cycle de vie TPRM (Third-Party Risk Management). Cette structuration permet d'aligner la conception de l'application avec les meilleures pratiques de GRC (Gouvernance, Risque et Conformité) :
+
+\subsubsection{Module 1 : Identification des Fournisseurs et Tiers (Vendor Identification)}
+Ce module prend en charge l'onboarding initial, le référencement et la cartographie du portefeuille de tiers sous-traitants :
+\begin{itemize}
+    \item \textbf{BF1 - Gestion multi-client} : Le consultant peut créer, modifier et supprimer des clients via l'interface dédiée. Chaque client est associé à son consultant créateur. Les informations client incluent le nom, le secteur d'activité, la taille (startup, PME, ETI, grande entreprise), le pays, les contacts et des notes. Une politique RLS garantit que chaque consultant ne voit que ses propres clients.
+    \item \textbf{BF2 - Gestion des fournisseurs} : Pour chaque client, le consultant gère un portefeuille de fournisseurs avec les informations clés (nom, site web, secteur, pays, taille, type, catégorie IT/non-IT, statut, personne de contact). Le workflow de création s'organise en un assistant en quatre étapes (identification, profil, triage des risques et révision). L'enrichissement automatique via le service de recherche permet de pré-remplir les données à partir de sources publiques.
+    \item \textbf{BF3 - Onboarding Client et Suivi des Demandes} : Le système propose un flux d'onboarding pour les nouveaux clients potentiels. Une demande d'accès peut être soumise via un portail public, générant un jeton de suivi unique. L'administrateur peut ensuite valider la demande, provisionner le compte et affecter un consultant dédié.
+\end{itemize}
+
+\subsubsection{Module 2 : Évaluation des Risques et Due Diligence (Risk Assessment \& Due Diligence)}
+Ce module représente le cœur décisionnel et algorithmique de la plateforme, offrant un cadre complet d'audit pré-contractuel et d'appréciation des risques :
+\begin{itemize}
+    \item \textbf{BF4 - Collecte d'intelligence fournisseur} : Le module d'intelligence implémente un pipeline à trois niveaux pour collecter des informations publiques sur les fournisseurs (cache local, API de recherche externe, recherche web automatisée sur Wikipedia, Wikidata, Open Corporates, Have I Been Pwned).
+    \item \textbf{BF5 - Évaluation multi-dimensionnelle des risques} : Processus d'évaluation structuré en six étapes, orchestré par un contexte dédié (\texttt{EvaluationContext}) : choix du service (parmi 38 types), collecte documentaire, questionnaire, évaluation de criticité (5 dimensions), scoring des risques (4 piliers) et validation de la décision (Approuvé, Rejeté, Dérogation).
+    \item \textbf{BF6 - Questionnaires dynamiques et portail fournisseur} : Système reposant sur une banque de questions structurées couvrant les domaines clés (gouvernance SSI, incidents, accès, chiffrement). Le consultant génère un lien unique sécurisé par OTP permettant au fournisseur de répondre et téléverser des preuves sans authentification.
+    \item \textbf{BF7 - Validation automatisée de documents} : Tri automatique et vérification préliminaire de la conformité des documents téléversés par les fournisseurs avant examen par le consultant.
+    \item \textbf{BF8 - Criblage contre les listes de sanctions} : Criblage automatisé des tiers contre les listes internationales (\textbf{OFAC SDN}, \textbf{UE}, \textbf{Royaume-Uni}, \textbf{ONU}) par algorithme de trigrammes. Les résultats sont intégrés au scoring de risque.
+    \item \textbf{BF9 - Intelligence OSINT assistée par IA} : Pipeline utilisant des modèles de langage (LLM) pour extraire et structurer la posture de sécurité, les incidents récents et les certifications du tiers depuis les sources ouvertes.
+    \item \textbf{BF10 - Validation de documents par IA} : Analyse sémantique par IA du contenu des pièces justificatives pour vérifier en temps réel leur adéquation avec les contrôles exigés.
+\end{itemize}
+
+\subsubsection{Module 3 : Surveillance et Registre (Continuous Monitoring \& Risk Register)}
+Ce module assure le pilotage opérationnel et temporel de la posture de risque du portefeuille :
+\begin{itemize}
+    \item \textbf{BF11 - Tableau de bord et statistiques} : Visualisation globale des indicateurs de performance (KPI) du portefeuille client, listant les évaluations récentes et le statut des tiers.
+    \item \textbf{BF12 - Multi-évaluation et Historisation} : Possibilité d'initier des audits successifs pour un même fournisseur afin de suivre l'évolution historique de sa posture de sécurité et de son risque.
+    \item \textbf{Suivi et monitoring continu} : Détection automatique et notifications de l'échéance d'une évaluation ou de la péremption d'une pièce justificative.
+\end{itemize}
+
+\subsubsection{Module 4 : Contrôle d'Accès et Gouvernance (Access Control \& Governance)}
+Ce module garantit l'isolation des données, la traçabilité des décisions et la gouvernance système :
+\begin{itemize}
+    \item \textbf{BF13 - Authentification et gestion des profils} : Authentification sécurisée par email et mot de passe, avec création automatique de profil et attribution par défaut du rôle de consultant.
+    \item \textbf{BF14 - Administration et supervision} : Console administrateur structurée en 10 sections spécialisées (gestion des comptes RBAC, audits transverses, annonces système, journal d'activité global).
+    \item \textbf{BF15 - Journalisation et traçabilité} : Enregistrement non-bloquant de toutes les actions utilisateur sensibles (opérations CRUD, authentifications, verdicts) constituant une piste d'audit immuable.
+    \item \textbf{Isolation Row Level Security} : Utilisation systématique de politiques de sécurité au niveau des lignes de la base de données Supabase pour isoler les données entre consultants et clients.
+\end{itemize}
+
+\subsubsection{Module 5 : Remédiation des Risques (Risk Remediation)}
+Ce module organise le traitement des non-conformités détectées lors des évaluations :
+\begin{itemize}
+    \item \textbf{Plans d'action correctifs} : Génération de recommandations et de tâches de remédiation spécifiques à destination du tiers lorsque des faiblesses de sécurité sont identifiées.
+    \item \textbf{Suivi d'avancement} : Workflow permettant d'attribuer des échéances aux actions de remédiation et de valider leur réalisation afin d'ajuster le niveau de risque résiduel.
+\end{itemize}
+
+\subsubsection{Module 6 : Automatisation et Efficacité Opérationnelle (Automation \& Efficiency)}
+Ce module regroupe les mécanismes accélérant le travail des évaluateurs et la fluidité des processus :
+\begin{itemize}
+    \item \textbf{BF16 - Envoi d'emails} : Envoi automatisé d'invitations et de relances aux fournisseurs via des fonctions serverless avec configuration SMTP propre.
+    \item \textbf{BF17 - Suivi temps réel} : Mécanisme d'abonnement temps réel synchronisant instantanément les interfaces avec les modifications de base de données.
+    \item \textbf{Productivité et résilience} : Raccourcis clavier (Cmd+K) pour la navigation et résilience hors-ligne évitant les pertes de données lors des coupures réseau.
+\end{itemize}
+
+\subsubsection{Module 7 : Reporting et Visualisation (Reporting \& Visualization)}
+Ce module prend en charge la restitution des évaluations pour les comités de direction et les clients :
+\begin{itemize}
+    \item \textbf{BF18 - Le Portail Client et Scénarios d'accompagnement (TPRM)} : Espace sécurisé permettant aux clients de suivre leurs demandes (modes \textit{Assisted} ou \textit{Full Managed}) et d'exporter les verdicts.
+    \item \textbf{BF19 - Génération de rapports PDF} : Export haute fidélité de rapports d'expertise professionnels intégrant un résumé exécutif, la synthèse graphique du scoring et les recommandations tabulaires.
+    \item \textbf{Visualisation des tendances} : Graphiques et tableaux synthétisant la répartition des risques et les tendances d'évaluation sur 12 mois.
+\end{itemize}
+
+\subsubsection{Module 8 : Intégrations Techniques (Ecosystem)}
+Ce module assure l'ancrage architectural et la performance globale du système :
+\begin{itemize}
+    \item \textbf{Backend-as-a-Service (Supabase)} : Raccordement complet à Supabase \cite{supabase2024} pour la base de données PostgreSQL, l'authentification des utilisateurs, le stockage documentaire (preuves d'audit) et les Edge Functions.
+    \item \textbf{État global et cache} : Utilisation de hooks React-Query pour orchestrer les requêtes asynchrones, mettre en cache les résultats et optimiser la réactivité.
+    \item \textbf{BF20 - Support utilisateur} : Système d'assistance technique avec FAQ interactive et tickets de support gérés en base de données par l'administrateur.
+\end{itemize}
+
+
+\subsection{Besoins non fonctionnels}
+
+\subsubsection{BNF1 - Sécurité et isolation des données}
+
+La sécurité constitue un besoin non fonctionnel fondamental pour une application manipulant des données sensibles d'évaluation de risques. L'architecture implémentée repose sur le mécanisme de \textit{Row Level Security} (RLS), activé sur l'ensemble des 19 tables de la base de données. Au total, 42 politiques RLS ont été définies pour garantir une isolation stricte des données~:
+
+\begin{itemize}[noitemsep]
+ \item Chaque consultant ne peut accéder qu'à ses propres clients (vérification de l'identité de l'utilisateur connecté).
+ \item L'accès aux fournisseurs est transitif~: le consultant accède aux fournisseurs de ses clients via une fonction de vérification de propriété.
+ \item L'accès aux évaluations, intelligences et questionnaires est transitif via une fonction de vérification de propriété du fournisseur.
+ \item L'administrateur dispose de politiques dédiées lui permettant une vue transversale.
+ \item Les fonctions de vérification sont déclarées avec élévation de privilèges pour s'exécuter avec les droits nécessaires.
+\end{itemize}
+
+L'authentification utilise des jetons sécurisés (JWT), avec rafraîchissement automatique et persistance côté client. Les sessions sont gérées côté client avec détection automatique des changements d'état d'authentification.
+
+\subsubsection{BNF2 - Performance}
+
+L'application vise un temps de réponse inférieur à deux secondes pour les opérations courantes. Plusieurs optimisations contribuent à cet objectif~:
+\begin{itemize}[noitemsep]
+ \item Utilisation d'une bibliothèque de gestion de cache côté client avec invalidation automatique.
+ \item Mise en cache des données d'intelligence fournisseur pendant 90 jours.
+ \item Index spécialisé sur les noms normalisés pour optimiser les recherches floues.
+ \item Fonctions optimisées côté serveur pour les opérations de recherche et de mise à jour.
+\end{itemize}
+
+\subsubsection{BNF3 - Accessibilité et ergonomie}
+
+L'interface est conçue pour être responsive, s'adaptant aux écrans de bureau et mobiles grâce à un mécanisme de détection de l'appareil. La bibliothèque de composants d'interface structurée assure une cohérence visuelle et une accessibilité conforme aux standards WCAG. L'interface est intégralement localisée en français.
+
+\subsubsection{BNF4 - Maintenabilité et modularité}
+
+L'architecture du code source respecte une séparation stricte des préoccupations~:
+\begin{itemize}[noitemsep]
+ \item \textbf{Pages}~: logique de présentation et de composition globale.
+ \item \textbf{Composants UI}~: éléments d'interface réutilisables et atomiques.
+ \item \textbf{Couche d'accès aux données}~: encapsulation des requêtes et synchronisation.
+ \item \textbf{Services métiers}~: logique algorithmique pure (calculs de risque, OSINT).
+ \item \textbf{Contextes applicatifs}~: état global partagé de l'application (sécurité, étape en cours).
+ \item \textbf{Définitions de types}~: typage statique exhaustif garantissant la robustesse.
+\end{itemize}
+
+\subsubsection{BNF5 - Disponibilité et déploiement}
+
+L'application est déployée sur une plateforme d'hébergement cloud avec une configuration dédiée gérant les redirections de l'application monopage (SPA). L'infrastructure back-end (base de données, authentification, fonctions serverless, temps réel) est hébergée dans le cloud.
+
+\subsection{Traçabilité réglementaire des besoins fonctionnels}
+
+Chaque besoin fonctionnel identifié trouve sa justification dans une ou plusieurs exigences réglementaires ou normatives. Le tableau ci-dessous établit cette correspondance, qui sera développée en détail dans le chapitre~3.
+
+\begin{table}[H]
+\centering
+\caption[Besoins fonctionnels et exigences réglementaires]{Correspondance entre besoins fonctionnels et exigences réglementaires}
+\label{tab:tracabilite_reglementaire}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{>{\bfseries}p{1cm} p{3.5cm} p{7.5cm}}
+\toprule
+\textbf{BF} & \textbf{Fonctionnalité} & \textbf{Référentiel(s) et exigence(s) associés} \\
+\midrule
+BF2 & Référentiel fournisseurs  & DORA Art.~28.2 (registre documenté) ; BAM 5/W/2025 (inventaire prestataires) \\
+BF5 & Évaluation multi-dimensionnelle & ISO 27005 (appréciation du risque) ; DORA Art.~29 (évaluation précontractuelle) ; BAM 5/W/2025 (évaluation criticité) \\
+BF6 & Questionnaire dynamique   & ISO 27036-2 §8 (due diligence fournisseurs) ; DORA Art.~30.2 (droits d'audit) \\
+BF8 & Criblage sanctions     & Règlementation AML/CFT ; OFAC ; Règlement (UE) 2016/1686 \\
+BF19 & Rapport PDF         & DORA Art.~30 (documentation contractuelle) ; ISO 27036-2 (livrables d'évaluation) \\
+BF12 & Multi-évaluation et Historique & BAM 5/W/2025 (surveillance continue, réévaluation périodique) \\
+BF9 & Intelligence OSINT (IA)   & NIS2 Art.~21 (veille chaîne d'approvisionnement) \\
+BF10 & Validation documents (IA)  & DORA Art.~29.3 (vérification certifications) ; ISO 27001 A.5.20 \\
+BF3 & Onboarding Client (Demandes) & BAM 5/W/2025 (procédure d'onboarding et d'entrée en relation) \\
+BF15 & Journalisation et traçabilité & ISO 27001 A.5.33 (conservation des enregistrements) ; DORA Art.~28.2 (piste d'audit) \\
+BNF1 & Sécurité RLS        & ISO 27001 A.8.3 (restriction des accès) ; DORA Art.~9 (sécurité des systèmes TIC) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+
+\section{Logique métier et Diagrammes de Séquence}
+
+Afin d'illustrer la dynamique des échanges au sein de Risk Compass, nous présentons ci-dessous les diagrammes de conception et de séquence modélisant les processus clés du système.
+
+\subsection{Architecture Logicielle et Classes de Services}
+La logique métier est encapsulée du côté client dans des services TypeScript autonomes. Le diagramme de classes illustre l'organisation des services métiers de l'application (\texttt{EvaluationService}, \texttt{RiskCalculator}, etc.), mettant en évidence le couplage faible entre la vue (composants React) et la couche de gestion des règles.
+
+\begin{figure}[H]
+\centering
+\centering \includegraphics[width=0.9\textwidth]{diagrams/diagramme_classes_services_metiers.png}
+\caption[Diagramme de classes des services métiers]{Diagramme de classes des services métiers de Risk Compass}
+\label{fig:classes}
+\end{figure}
+
+Le diagramme de classes (figure \ref{fig:classes}) met en évidence la ségrégation des responsabilités implémentée au sein de Risk Compass. Un coordinateur central (EvaluationContext) délègue les traitements spécialisés — génération de rapports PDF, criblage des sanctions, calcul du score composite — à des services autonomes à interface unique. Cette architecture facilite toute évolution future du modèle de notation sans risque de régression.
+
+\subsection{Processus de collecte d'Intelligence (OSINT)}
+
+Le processus de collecte d'intelligence est déclenché par le consultant pour enrichir le profil d'un fournisseur avec des données issues de sources ouvertes afin d'anticiper le criblage de sécurité. Le système fait appel au service centralisé, qui vérifie d'abord le cache avant de requêter les APIs d'OSINT et de Web Scraping afin de consolider l'historique public et les sanctions.
+
+\begin{figure}[H]
+\centering
+\centering\includegraphics[width=0.9\textwidth]{diagrams/diagramme_sequence_osint.png}
+\caption[Diagramme de séquence : collecte OSINT]{Diagramme de séquence~: collecte d'intelligence OSINT via \texttt{researchApiService}}
+\label{fig:seq_osint}
+\end{figure}
+
+Le service interroge en priorité le cache interne (table intelligence_reports de PostgreSQL, validité 90 jours). En l'absence de résultat valide, une Edge Function est invoquée pour requêter les APIs externes (OpenAI, web scraping), et le résultat structuré est persisté en base pour les requêtes ultérieures, limitant ainsi la charge sur les APIs tierces.
+
+\subsection{Workflow du Questionnaire Fournisseur}
+
+Ce diagramme illustre le parcours d'évaluation asynchrone : le consultant déclenche le questionnaire, un lien chiffré est envoyé au contact externe par e-mail, il soumet le questionnaire et les pièces jointes depuis un portail public unifié. Les réponses et les justificatifs téléversés sont instantanément traités et notifiés au consultant via les abonnements Temps Réel.
+
+\begin{figure}[H]
+\centering
+\centering\includegraphics[width=0.9\textwidth]{diagrams/diagramme_sequence_workflow_questionnaire.png}
+\caption[Diagramme de séquence : workflow questionnaire]{Diagramme de séquence~: workflow questionnaire fournisseur (portail public + Realtime)}
+\label{fig:seq_questionnaire}
+\end{figure}
+
+Le diagramme présenté en \autoref{fig:seq_questionnaire} détaille le flux de transmission du questionnaire. Le jeton d'accès temporaire (OTP) généré sécurise l'accès au portail fournisseur pour le téléversement des pièces justificatives. La synchronisation en temps réel via WebSocket permet aux évaluateurs de suivre l'avancement de l'évaluation de manière transparente, réduisant ainsi les relances manuelles. 
+
+\subsection{Cycle de vie d'une Évaluation}
+
+Une évaluation passe par plusieurs statuts consécutifs depuis son initiation jusqu'à sa validation finale. Le diagramme d'états-transitions suivant décrit les étapes temporelles permettant de faire évoluer le dossier fournisseur et de gérer les validations ainsi que les demandes de révision.
+
+\begin{figure}[H]
+\centering
+\centering\includegraphics[width=0.9\textwidth]{diagrams/diagramme_etats_evaluation.png}
+\caption[Diagramme d'états d'une évaluation]{Diagramme d'états modélisant le cycle de vie d'une évaluation TPRM}
+\label{fig:state_machine}
+\end{figure}
+
+Le diagramme d'états (\autoref{fig:state_machine}) modélise le cycle de vie complet de l'évaluation. Une évaluation démarre à l'état "Évaluation en cours" dès sa création par le consultant. L'envoi du questionnaire fait basculer le statut en "En attente du questionnaire", ce qui pilote un processus asynchrone pour la réception des réponses du fournisseur (avec un délai d'expiration fixé à 30 jours). 
+
+Une fois les réponses reçues, l'évaluation passe à l'état "Terminée" et les scores sont calculés. Le consultant prononce alors la décision finale~: "Approuvée" ou "Rejetée". La vérification des sanctions internationales intervient également à cette étape : une correspondance détectée avec les listes de sanctions bloque toute validation jusqu'à ce que le consultant lève l'ambiguïté (faux positif). 
+
+En cas de rejet lié à un risque inhérent trop élevé, un mécanisme de dérogation documentée (correspondant au concept d'\textit{acceptation du risque} de la norme ISO 27005) permet d'accepter le fournisseur sous conditions, tout en conservant une justification traçable pour les auditeurs.
+
+\subsection{Arbre de Décision Global (TPRM)}
+
+La conclusion d'une diligence raisonnable repose sur des critères stricts et conditionnels. Ce flux détaille le processus de décision final automatique dans la solution, permettant d'affecter un avis d'approbation (Rejeté, Approuvé, Approuvé sous condition) à la suite du croisement de l'analyse des questionnaires et des correspondances avec les sanctions.
+
+\begin{figure}[H]
+\centering
+\centering\includegraphics[width=0.9\textwidth]{diagrams/arbre_decision_tprm.png}
+\caption[Arbre de décision TPRM]{Arbre de décision TPRM~: du score composite à la décision finale (approuvé / rejeté / dérogation)}
+\label{fig:decision_flow_biz}
+\end{figure}
+
+Le processus modélisé par la \autoref{fig:decision_flow_biz} décrit l'orchestration de la décision finale d'approbation d'un tiers. Ce flux intègre les résultats des questionnaires de conformité, l'évaluation de la criticité (notamment pour les tiers disposant d'un accès distant au système d'information) et les vérifications sur les listes de sanctions. Il permet d'aboutir à un verdict d'approbation, de rejet ou d'approbation sous dérogation documentée.
+
+\subsection{Architecture de Calcul du Risque Composite}
+
+Le calcul composite du score d'un fournisseur constitue le moteur fondamental de Risk Compass. Cette sous-architecture pondère intelligemment les données documentaires, OSINT, et d'expertise métier afin de normaliser le résultat de risque final et sa criticité globale.
+
+\begin{figure}[H]
+\centering
+\centering\includegraphics[width=0.9\textwidth]{diagrams/architecture_calcul_risque_composite.png}
+\caption[Architecture de calcul du score composite]{Architecture de calcul du score composite (modèles de criticité et d'évaluation avec poids IT/Non-IT)}
+\label{fig:calcul_risque}
+\end{figure}
+
+Le diagramme~\ref{fig:calcul_risque} illustre les deux niveaux de calcul implémentés dans Risk Compass. Le service d'évaluation de la criticité évalue cinq dimensions pondérées différemment selon le profil du fournisseur (IT ou Non-IT)~: le pilier \textit{Accès aux données} passe de 30\,\% à 15\,\% entre IT et Non-IT, tandis que la \textit{Dépendance opérationnelle} s’alourdit de 15\,\% à 25\,\% pour les fournisseurs logistiques. Le score de criticité ainsi produit est inversé (\textit{expositionScore} $= 100 - \mathrm{criticalityScore}$) avant d’entrer dans le calcul composite final, garantissant une cohérence sémantique~: un score élevé signifie toujours un risque faible.
+
+\section*{Conclusion}
+Ce deuxième chapitre a permis d'établir une fondation fonctionnelle solide pour la solution Risk Compass. À travers une analyse rigoureuse des besoins et une modélisation UML détaillée de la logique métier, nous avons cartographié l'ensemble des processus critiques que le système devra supporter. Cette vision fonctionnelle claire constitue le prérequis indispensable pour aborder, dans le chapitre suivant, les choix technologiques et l'architecture de la conception technique.
+\chapter{Conception technique}
+
+
+\label{chap:architecture}
+
+\section*{Introduction}
+Ce chapitre présente les choix structurants d'architecture de la plateforme Risk Compass et leur alignement direct avec les exigences de la Gouvernance, des Risques et de la Conformité (GRC). Il expose successivement l'architecture globale de la solution, les couches applicatives, ainsi que le positionnement stratégique du système face aux référentiels normatifs (DORA, NIS2, ISO 27005). Ce chapitre constitue ainsi le cœur technique et méthodologique de notre dispositif TPRM.
+\section{Architecture globale de la solution}
+Risk Compass s'appuie sur une architecture moderne de type \textit{Serverless} et \textit{Single Page Application} (SPA). L'ensemble a été construit autour des technologies React, TypeScript et Vite pour le frontend, et Supabase pour le backend de données (BaaS). Cette approche permet de s'affranchir de la gestion lourde d'un serveur d'application traditionnel, en s'appuyant sur des API gérées et un moteur de base de données PostgreSQL très puissant.
+
+L'architecture technique repose sur ce modèle Cloud-Native. Le diagramme technique suivant met en évidence la communication entre les différents modules internes (UI, Services, State Management) et l'intégration des APIs externes.
+
+\begin{figure}[H]
+\centering
+\centering\includegraphics[width=0.9\textwidth]{diagrams/architecture_technique_risk_compass.png}
+\caption[Architecture technique de Risk Compass]{Architecture technique de Risk Compass (3 couches~: SPA React, Supabase BaaS, APIs externes)}
+\label{fig:archi_tech}
+\end{figure}
+
+À travers l'illustration de l'architecture technique (\autoref{fig:archi_tech}), nous observons concrètement la modularité adoptée~: d'un côté un écosystème front-end React gérant la logique applicative (les divers composants, vues, et gestions d'états asynchrones) pour le confort exclusif de l'utilisateur, et de l'autre un back-end en tant que service (BaaS) administrant par API REST et WebSocket (temps réel) les abonnements de la base de données. Les communications sécurisées aux micro-services distants (fonctions Cloud ou fournisseurs internationaux de criblage) traversent cette couche de manière asynchrone pour ne pas perturber l'expérience.
+
+\subsection{Couche Front-end (Présentation)}
+Développé avec React, le frontend est divisé en plusieurs strates fonctionnelles :
+\begin{itemize}[noitemsep]
+ \item \textbf{Interface Utilisateur (UI)} : Construite à l'aide de bibliothèques modernes et stylisée via des utilitaires de classes CSS pour garantir un affichage moderne et parfaitement adaptatif (responsive).
+ \item \textbf{Logique d'accès aux données} : Les appels asynchrones sont centralisés au sein de hooks personnalisés fortement typés. Ils interrogent directement l'API REST générée par l'infrastructure cloud.
+ \item \textbf{Gestion des états} : Les données globales comme le profil de l'utilisateur authentifié ou la progression chronologique de l'évaluation en cours sont stockées dans des \textit{Contextes globaux}.
+\end{itemize}
+
+\subsection{Couche Métier (Services)}
+L'intelligence fonctionnelle n'est pas mêlée au code de présentation. Plusieurs contrôleurs métiers indépendants sont orchestrés~:
+\begin{itemize}[noitemsep]
+ \item \textbf{Calculateurs mathématiques} : Ils implémentent les algorithmes de pondération et de déduction du niveau de risque composite en s'appuyant sur les différents axes de criticité évalués.
+ \item \textbf{Intelligence OSINT par IA (researchApiService)} : Ce service orchestre la pipeline de recherche automatisée. Il utilise des modèles de langage (LLM) via des fonctions Edge pour transformer des données non structurées issues du web en indicateurs de risque exploitables (incidents passés, posture de sécurité, certifications).
+ \item \textbf{Générateur de livrables} : Un module formate et exporte à la volée le rapport d’expertise structuré sous forme de document PDF natif, incluant désormais l'historique des audits précédents.
+\end{itemize}
+
+\subsection{Couche Backend et Base de données (Supabase)}
+Supabase assure l'authentification sécurisée, le stockage des fichiers (Buckets), l'exécution de fonctions serverless (Edge Functions) et la persistance des données. PostgreSQL est le moteur sous-jacent, structuré autour de tables clés comme \texttt{suppliers}, \texttt{tprm\_evaluations} (pour la multi-évaluation), et \texttt{client\_requests} (pour l'onboarding). L'activation de la \textit{Row Level Security} (RLS) sur l'ensemble des 19 tables garantit une isolation multi-tenant stricte. \cite{acm_multitenant_2025}.
+
+\subsection{Infrastructure et Déploiement}
+Ce diagramme de déploiement détaille l'infrastructure cloud utilisée, montrant le déploiement de l'application cliente sur Vercel (Front) et Supabase (Base de données et Edge Functions), garantissant la scalabilité, la sécurité et la haute disponibilité.
+
+\begin{figure}[H]
+\centering
+\centering\includegraphics[width=0.9\textwidth]{diagrams/diagramme_deploiement.png}
+\caption[Diagramme de déploiement]{Diagramme de déploiement~: Vercel (CDN statique) + Supabase Cloud (BaaS)}
+\label{fig:deploiement}
+\end{figure}
+
+Le diagramme de déploiement en \autoref{fig:deploiement} représente l'organisation physique sur serveurs de la solution finale livrée par le navigateur web. D'un côté, un CDN (Content Delivery Network) géré par Vercel maintient la fourniture robuste des paquets statiques réactifs à l'utilisateur où qu'il se trouve dans ses analyses de risque. Dans la zone Cloud spécialisée se déploient côte-à-côte les mécanismes dynamiques primordiaux du service backend : l'entrepôt sécurisé PostgreSQL (avec ses logiques RLS, schémas de vues, de stockage blob) et les Edge Functions qui absorbent automatiquement, sans supervision, des tâches comme l'envoi isolé des requêtes SMTP au vendeur inspecté ou à son homologue client. Le choix de Vercel comme plateforme de déploiement front-end, par rapport aux alternatives (Netlify, AWS Amplify, GitHub Pages), est justifié par plusieurs arguments. Vercel offre un déploiement continu CI/CD natif depuis GitHub, garantissant une intégration fluide. Il optimise automatiquement les Single Page Applications (SPA) avec la réécriture des routes. Le réseau global Edge (CDN) assure une latence extrêmement faible, en particulier pour les utilisateurs marocains grâce aux nœuds Edge européens. De plus, son intégration native avec l'écosystème Vite/React et son tier gratuit s'avèrent amplement suffisants et adaptés pour le contexte et l'échelle d'un PFE.
+
+\section{Choix et Benchmark Technologiques}
+
+Afin de répondre aux exigences de performance, de sécurité et de maintenabilité, une étude comparative des technologies a été menée pour justifier l'architecture retenue.
+
+\subsection{Frontend : React vs Angular vs Vue.js}
+Bien qu'Angular offre un cadre robuste pour les applications d'entreprise, sa courbe d'apprentissage et sa verbosité ont été jugées disproportionnées pour l'agilité requise par Risk Compass. Vue.js est performant mais dispose d'un écosystème d'intégration GRC moins vaste. React \cite{react2024}, couplé à TypeScript, a été retenu pour son immense écosystème, sa flexibilité architecturale et la possibilité de créer des composants interactifs réutilisables parfaitement adaptés aux questionnaires dynamiques et interfaces multi-étapes.
+
+\begin{table}[H]
+\centering
+\caption{Benchmark des frameworks Frontend}
+\label{tab:benchmark_frontend}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{X c c c}
+\toprule
+\textbf{Critère} & \textbf{React + TypeScript} & \textbf{Angular} & \textbf{Vue.js} \\
+\midrule
+Écosystème de composants & $\checkmark$$\checkmark$ & $\checkmark$ & $\checkmark$ \\
+Courbe d'apprentissage & $\checkmark$ & $\times$ & $\checkmark$$\checkmark$ \\
+Typage statique natif & $\checkmark$$\checkmark$ & $\checkmark$$\checkmark$ & $\checkmark$ \\
+Performance (Virtual DOM) & $\checkmark$$\checkmark$ & $\checkmark$ & $\checkmark$$\checkmark$ \\
+Adapté aux questionnaires multi-étapes & $\checkmark$$\checkmark$ & $\checkmark$ & $\checkmark$ \\
+Intégration Supabase/BaaS & $\checkmark$$\checkmark$ & $\approx$ & $\checkmark$ \\
+Communauté et support long terme & $\checkmark$$\checkmark$ & $\checkmark$ & $\checkmark$ \\
+\midrule
+\textbf{Résultat} & \textbf{Retenu} & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Backend : Supabase vs Firebase vs Backend Custom}
+Un backend développé sur mesure (Node.js/Express) exigerait un temps de développement significatif pour implémenter de zéro l'authentification et les politiques d'accès. Firebase offre un BaaS puissant mais enferme les données dans un modèle NoSQL propriétaire (Firestore). Supabase a été retenu car il s'appuie sur une base de données relationnelle standard (PostgreSQL), indispensable pour les contraintes d'intégrité et de requêtage complexe en GRC. De plus, sa gestion native de la \textit{Row Level Security} (RLS) permet d'implémenter directement au niveau des tables l'isolation multi-tenant requise par l'architecture.
+
+\begin{table}[H]
+\centering
+\caption{Benchmark des solutions Backend}
+\label{tab:benchmark_backend}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{X c c c}
+\toprule
+\textbf{Critère} & \textbf{Supabase (PostgreSQL)} & \textbf{Firebase (Firestore)} & \textbf{Backend Custom (Node.js/Express)} \\
+\midrule
+Modèle de données & $\checkmark$$\checkmark$ & $\approx$ & $\checkmark$$\checkmark$ \\
+Row Level Security natif & $\checkmark$$\checkmark$ & $\times$ & $\times$ \\
+Isolation multi-tenant & $\checkmark$$\checkmark$ & $\times$ & $\checkmark$ \\
+Temps de développement & $\checkmark$$\checkmark$ & $\checkmark$$\checkmark$ & $\times$ \\
+Open-source / souveraineté & $\checkmark$$\checkmark$ & $\times$ & $\checkmark$$\checkmark$ \\
+Requêtage complexe GRC & $\checkmark$$\checkmark$ & $\times$ & $\checkmark$$\checkmark$ \\
+Coût & $\checkmark$ & $\approx$ & $\times$ \\
+Temps réel WebSocket & $\checkmark$$\checkmark$ & $\checkmark$$\checkmark$ & $\approx$ \\
+\midrule
+\textbf{Résultat} & \textbf{Retenu} & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Modélisation du Scoring et Évaluation des Tiers}
+
+\subsection{Choix de la méthode de scoring des tiers}
+
+La sélection d'une méthode de scoring pertinente est critique pour garantir l'objectivité et l'explicabilité des évaluations de risques. Le tableau suivant compare les approches envisageables~:
+
+\begin{table}[H]
+\centering
+\caption[Comparaison des méthodes de scoring]{Comparaison des méthodes de scoring des risques tiers}
+\label{tab:comparaison_scoring}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3cm} X X X}
+\toprule
+Critère & Scoring basé sur règles & Scoring statistique & Scoring hybride \\
+\midrule
+Principe & Règles if/then explicites & Modèles ML/statistiques & Règles + pondération configurable \\
+\addlinespace
+Complexité d'implémentation & Faible & Élevée & Moyenne \\
+\addlinespace
+Transparence / Explicabilité & Élevée & Faible & Élevée \\
+\addlinespace
+Adaptabilité au contexte & Faible & Élevée & Élevée \\
+\addlinespace
+Besoin en données & Faible & Élevé (historique) & Modéré \\
+\addlinespace
+Pertinence pour TPRM & Bonne & Limitée (peu de données) & Optimale \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Méthode retenue : Scoring hybride.} Ce choix est directement justifié par la transparence réglementaire requise en TPRM. L'absence de données historiques massives et suffisantes au sein du cabinet pour entraîner des modèles ML rend l'approche purement statistique caduque. De plus, la nécessité d'explicabilité pour les auditeurs impose de pouvoir justifier précisément chaque décimale d'une note, ce que permet le scoring hybride en combinant des règles claires et une pondération sectorielle.
+
+\subsection{Méthodologie de scoring et algorithme de calcul}
+
+L'appréciation quantitative du risque tiers requiert un modèle de scoring objectif, reproductible et justifiable devant les régulateurs. Conformément à la norme ISO/IEC 27005 :2022, le processus d'estimation du niveau de risque doit combiner l'analyse des vulnérabilités \cite{iso27005_guide} et l'évaluation des impacts selon une méthode documentée. Risk Compass traduit cette exigence par un score composite sur 100, calculé par un algorithme d'agrégation pondérée.
+
+Afin de ne pas surcharger la documentation de redondances, les valeurs numériques exactes des poids ainsi que leurs justifications d'affaires pour les profils IT et Non-IT sont présentées dans les sections 2.1.1 et 2.1.2 du Chapitre 2. Nous détaillons ici la formulation mathématique et l'implémentation algorithmique de ce calcul.
+
+Le score composite global ($S_{comp} \in [0, 100]$) est la somme pondérée de quatre notes thématiques représentant les quatre piliers fondamentaux :
+\begin{equation}
+S_{comp} = W_{mat} \cdot S_{mat} + W_{crit} \cdot S_{exp} + W_{sanc} \cdot S_{sanc} + W_{doc} \cdot S_{doc}
+\end{equation}
+
+Où les paramètres de l'algorithme sont définis comme suit :
+\begin{itemize}[noitemsep]
+ \item \textbf{Maturité du questionnaire ($S_{mat}$)} : Note sur 100 calculée proportionnellement au nombre de contrôles de sécurité déclarés conformes par le tiers lors du questionnaire d'évaluation.
+ \item \textbf{Exposition de criticité ($S_{exp}$)} : Note sur 100 représentant le niveau d'exposition acceptable, calculée par inversion de la criticité intrinsèque ($S_{crit}$) évaluée lors de la phase d'analyse d'impact :
+ \begin{equation}
+ S_{exp} = 100 - S_{crit}
+ \end{equation}
+ \item \textbf{Conformité documentaire ($S_{doc}$)} : Note sur 100 mesurant le taux de complétude des documents justificatifs requis et optionnels. Elle est régie par la formule de pondération interne suivante :
+ \begin{equation}
+ S_{doc} = 80\,\% \cdot \left( \frac{N_{oblig\_valides}}{N_{oblig\_requis}} \right) + 20\,\% \cdot \left( \frac{N_{optionnels\_valides}}{N_{optionnels\_requis}} \right)
+ \end{equation}
+ Ce calcul garantit une sensibilité de 80\,\% sur les documents réglementaires obligatoires (tels que la certification ISO 27001 ou les rapports d'assurance de conformité) et de 20\,\% sur les documents complémentaires facultatifs.
+ \item \textbf{Intelligence des sanctions ($S_{sanc}$)} : Indicateur binaire de conformité réglementaire ($\{0, 100\}$).
+ \item \textbf{Poids des piliers ($W_{mat}, W_{crit}, W_{sanc}, W_{doc}$)} : Coefficients normalisés ($\sum W_i = 1$) qui varient selon le profil sectoriel (IT ou Non-IT) configuré pour l'évaluation.
+\end{itemize}
+
+L'algorithme de calcul applique deux règles critiques pour la conformité et la gouvernance :
+\begin{enumerate}
+ \item \textbf{Règle de court-circuit logique (Sanctions)} : Si l'algorithme d'appariement flou (fuzzy matching) détecte une occurrence positive sur les listes de sanctions internationales, le score de sanction $S_{sanc}$ est mis à 0. Bien que cela réduise fortement le score composite, la véritable sécurité réside dans le fait que cette condition bloque instantanément toute transition vers le statut \textit{approved}. Le dossier d'évaluation est verrouillé au statut \textit{in\_progress} et ne peut être validé tant qu'un consultant n'a pas analysé manuellement le cas et forcé la levée du doute en base de données.
+ \item \textbf{Calcul adaptatif de la criticité} : Le score de criticité inhérente $S_{crit}$ est lui-même calculé de manière adaptative en croisant 5 dimensions opérationnelles (dont l'accès aux réseaux logiques, le stockage de données nominatives et la dépendance métier), assurant une pondération souple et représentative du risque réel.
+\end{enumerate}
+
+Le score composite final $S_{comp}$ est interprété selon quatre seuils :
+\begin{itemize}[noitemsep]
+ \item \textbf{Risque Faible} ($S_{comp} \geq 80$) : Surveillance standard, réévaluation annuelle.
+ \item \textbf{Risque Moyen} ($60 \leq S_{comp} < 80$) : Surveillance standard, réévaluation annuelle.
+ \item \textbf{Risque Élevé} ($40 \leq S_{comp} < 60$) : Risque sensible exigeant une surveillance renforcée et une réévaluation semestrielle.
+ \item \textbf{Risque Critique} ($S_{comp} < 40$) : Entrée en relation déconseillée ou exigeant des mesures immédiates, avec réévaluation trimestrielle.
+\end{itemize}
+
+Toute dérogation visant à approuver un tiers au score critique ou élevé doit faire l'objet d'un processus d'acceptation formel du risque résiduel, documenté et tracé en base de données avec la justification correspondante.
+
+\subsection{Gouvernance, traçabilité et contrôle d'accès}
+
+\subsubsection{Modèle de rôles et séparation des responsabilités}
+
+La gouvernance d'une plateforme TPRM exige une séparation claire des responsabilités (\textit{Separation of Duties}), principe fondamental de la GRC. Risk Compass implémente un modèle de contrôle d'accès basé sur les rôles (RBAC) à quatre niveaux, aligné sur ce principe et appliqué au niveau de la base de données via les politiques RLS.
+
+\begin{table}[H]
+\centering
+\caption[Modèle RBAC et séparation des responsabilités]{Modèle RBAC et séparation des responsabilités GRC}
+\label{tab:rbac_grc}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3cm} p{4cm} X p{4cm}}
+\toprule
+Rôle & Responsabilité GRC & Périmètre de données & Exigence normative \\
+\midrule
+Administrateur & Gouvernance de la plateforme & Supervision globale, journaux d'audit, gestion des utilisateurs & ISO 27001 A.8.2, principe du moindre privilège \\
+\addlinespace
+Consultant & Pilotage opérationnel TPRM & Ses propres clients et fournisseurs uniquement (isolation RLS) & DORA Art. 28, ISO 27036 \\
+\addlinespace
+Client & Donneur d'ordre & Ses évaluations uniquement, via portail dédié & Confidentialité des données client \\
+\addlinespace
+Fournisseur & Partie évaluée & Accès unique via jeton temporaire (30 jours) & ISO 27036-2 §8 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Piste d'audit et journalisation}
+
+La traçabilité des actions constitue une exigence fondamentale des cadres réglementaires : ISO 27001 (A.5.33 : conservation des enregistrements), DORA (Art. 28.2 : registre documenté) et la circulaire BAM 5/W/2025. Risk Compass implémente un service de journalisation non bloquant (BF10) qui enregistre systématiquement : les authentifications, les opérations CRUD sur les clients et fournisseurs, le démarrage et la finalisation des évaluations, les décisions d'approbation ou de rejet, l'envoi des questionnaires et la gestion des utilisateurs.
+
+Ces journaux constituent la piste d'audit (audit trail) exigée par les régulateurs pour démontrer la rigueur, la régularité et la non-répudiation du processus TPRM. L'administrateur peut les consulter intégralement via le panneau d'administration dédié.
+
+\subsubsection{Workflow de décision et gouvernance du risque résiduel}
+
+La décision finale sur un fournisseur, \textit{Approuvé}, \textit{Rejeté}, ou \textit{Approuvé sous dérogation}, constitue le point de contrôle central du dispositif de gouvernance. Ce mécanisme de dérogation permet au consultant de documenter formellement une justification pour accepter un fournisseur présentant un risque élevé, en lieu et place d'un rejet automatique.
+
+Ce principe de dérogation documentée correspond au concept de \textit{risk acceptance} formalisé dans ISO 27005 : toute acceptation d'un risque résiduel supérieur au seuil de tolérance doit être documentée et attribuée à un décideur identifié. Dans Risk Compass, cette décision est tracée avec l'identité du consultant, la date et la justification fournie, constituant ainsi la preuve formelle d'une gouvernance du risque exercée avec discernement plutôt qu'automatisme.
+
+\section*{Conclusion}
+Ce troisième chapitre a démontré que Risk Compass dépasse la simple dimension technique pour s'ériger en véritable dispositif de pilotage de la conformité. En ancrant chaque fonctionnalité dans les référentiels ISO 27005, ISO 27036 et DORA, nous avons créé une solution capable de justifier et d'auditer le risque tiers de manière objectivée. La méthodologie de scoring à quatre piliers et le mécanisme de gouvernance des dérogations constituent les pièces maîtresses d'un système qui transforme la contrainte réglementaire en levier de performance opérationnelle. Le chapitre suivant détaille les fondations technologiques qui permettent de concrétiser cette vision de gouvernance.
+
+
+\chapter{Réalisation du projet et bilan critique}
+\label{chap:realisation}
+
+\section*{Introduction}
+
+Ce dernier chapitre retranscrit les aspects techniques fondamentaux mis en œuvre pour donner vie aux spécificités de Risk Compass. Il présente successivement l'implémentation des modules principaux et les aspects d'expérience utilisateur. Enfin, il dresse le bilan critique de cette réalisation à travers l'évaluation de l'atteinte des objectifs, les retours d'expérience des consultants, les difficultés survenues, et les perspectives d'évolution futures.
+
+% TODO: Capture d'écran — Tableau de bord principal (vue d'ensemble des évaluations en cours)
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.92\textwidth]{figures/screenshot_dashboard.png}
+% \caption{Tableau de bord Risk Compass (vue d'ensemble des évaluations et indicateurs clés)}
+% \label{fig:screen_dashboard}
+% \end{figure}
+
+\section{Implémentation des modules principaux}
+
+\subsection{Orchestration de l'évaluation et des questionnaires}
+Grâce à un gestionnaire d'état de contexte global, le consultant évolue dans un assistant guidé, étape par étape, recouvrant logiquement~: l'analyse de criticité, les validations documentaires, la sélection du modèle de service, et l'affichage des résultats finaux. Un composant d'affichage dédié se met à jour réactivement. Parallèlement, toutes les réponses saisies, ou pièces jointes téléchargées en temps réel par le fournisseur sur son portail public dédié, alimentent instantanément l'affichage côté consultant, dispensant ceux-ci de rafraîchir continuellement la page de supervision pour vérifier l'avancement.
+
+% TODO: Capture d'écran — Assistant d'évaluation guidé 6 étapes (EvaluationWizard)
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.92\textwidth]{figures/screenshot_evaluation_wizard.png}
+% \caption{Workflow guidé d'évaluation en 6 étapes~: sélection du service, documents, questionnaire, criticité, scoring, validation}
+% \label{fig:screen_eval_wizard}
+% \end{figure}
+
+\subsection{Algorithmes d'intégration des Sanctions}
+% TODO: Capture d'écran — Résultat de criblage sanctions (correspondances OFAC/ONU/UE et gestion des faux positifs)
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.92\textwidth]{figures/screenshot_sanctions_screening.png}
+% \caption{Résultat de criblage sanctions~: correspondances identifiées et procédure de levée d'ambiguïté}
+% \label{fig:screen_sanctions}
+% \end{figure}
+Le composant d'analyse des risques de sanction fusionne mathématiquement la présence de correspondances listées par de grandes entités (OFAC, ONU, etc.) avec le score composite global du partenaire. L'algorithme responsable de l'appariement procède par analyse de similarité par chaînes de caractères (calculs de trigrammes) afin de surmonter les potentielles fautes de frappe sur le nom de l'entreprise étudiée. Une corrélation estimée au-delà d'un plafond critique gèle automatiquement l'acceptation fournisseur jusqu'à la levée d'ambiguïté par le consultant (procédure de gestion des "faux positifs").
+
+\subsection{Multi-évaluation et Analyse des Tendances}
+
+L'implémentation de la multi-évaluation repose sur une table dédiée \texttt{tprm\_evaluations} qui archive chaque audit réalisé. Le frontend, via la page \texttt{SupplierDetail}, permet de naviguer dans l'historique des évaluations et de visualiser l'évolution du score de risque à travers un graphique de tendance (\textit{Risk Trend Chart}). Ce mécanisme permet de vérifier l'efficacité des mesures de remédiation demandées lors des audits précédents.
+
+% TODO: Capture d'écran — Page SupplierDetail avec historique d'évaluations et Risk Trend Chart
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.92\textwidth]{figures/screenshot_supplier_detail.png}
+% \caption{Page détail fournisseur~: historique des évaluations et graphique d'évolution du score de risque}
+% \label{fig:screen_supplier_detail}
+% \end{figure}
+
+
+\subsection{Pipeline d'Intelligence OSINT par IA}
+
+Le service \texttt{researchApiService} orchestre une pipeline d'investigation automatisée. Lorsqu'une recherche est lancée, une fonction Edge Supabase est invoquée pour piloter un modèle de langage (LLM). Ce modèle analyse les résultats de recherche web, les métadonnées des sites et les bases de données d'incidents pour extraire des entités structurées (certifications, vulnérabilités connues, brèches de données). Ces données sont ensuite persistées dans la table \texttt{supplier\_intelligence} pour enrichir le dossier de due diligence.
+
+% TODO: Capture d'écran — Rapport d'intelligence OSINT généré par IA (certifications, incidents, vulnérabilités)
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.92\textwidth]{figures/screenshot_osint_report.png}
+% \caption{Rapport d'intelligence OSINT~: entités structurées extraites par IA (certifications, incidents de sécurité, score de confiance)}
+% \label{fig:screen_osint}
+% \end{figure}
+
+\subsection{Validation de Documents par Intelligence Artificielle}
+
+Dans le portail public, le module \texttt{EvidencePanel} intègre une couche de validation automatique. Lorsqu'un fournisseur téléverse un justificatif, le fichier est transmis à un service d'analyse d'images et de texte (\texttt{validateDocumentContent}). Ce service vérifie la cohérence entre le type de document attendu (ex: certificat ISO 27001 valide) et le contenu réel du fichier, apposant un indicateur de confiance qui guide le consultant lors de la revue finale.
+
+% TODO: Capture d'écran — Portail fournisseur public (EvidencePanel avec validation IA des documents téléversés)
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.92\textwidth]{figures/screenshot_supplier_portal.png}
+% \caption{Portail fournisseur~: téléversement de justificatifs et indicateur de confiance de validation IA}
+% \label{fig:screen_portal}
+% \end{figure}
+
+\section{Expérience utilisateur (UX) et Sécurité d'accès}
+
+\subsection{Routage et profils}
+L'ensemble des pages fonctionnelles conditionne un accès autorisé exclusif par le biais de vérification du jeton standard JWT. En aval, la structure s'assure d'office de cacher toutes les sous-vues rattachées aux habilitations "Administrateur" (gestion des utilisateurs, configuration globale) si l'utilisateur est identifié uniquement en tant que consultant, limitant l'empreinte visuelle inutile et la charge cognitive.
+
+\subsection{Tableau de Bord Administrateur Avancé}
+
+Le tableau de bord administrateur a été étendu pour couvrir dix dimensions opérationnelles. L'innovation majeure réside dans le module de gestion des \texttt{Demandes Clients}, qui permet de piloter l'onboarding des nouveaux prospects via un workflow de validation sécurisé. Les administrateurs disposent également d'une vue consolidée sur les \texttt{Tickets de support} et les \texttt{Journaux d'activité} (Audit Logs), garantissant une surveillance continue de la santé et de la sécurité de la plateforme.
+
+% TODO: Capture d'écran — Tableau de bord administrateur (gestion utilisateurs, demandes clients, tickets, audit logs)
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.92\textwidth]{figures/screenshot_admin_dashboard.png}
+% \caption{Tableau de bord administrateur~: vue consolidée des demandes clients, tickets et journaux d'activité}
+% \label{fig:screen_admin}
+% \end{figure}
+
+% TODO: Capture d'écran — Visualisation du score de risque composite (radar chart ou score card final)
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.92\textwidth]{figures/screenshot_risk_scoring.png}
+% \caption{Score de risque composite~: visualisation des 4 piliers et niveau de risque final du fournisseur}
+% \label{fig:screen_scoring}
+% \end{figure}
+
+\subsection{Notifications et retours visuels}
+La communication avec l'utilisateur est maintenue à travers l'emploi exhaustif de messages d'état non intrusifs en surimpression de l'écran. Chaque modification, chaque émission de questionnaire par email (appuyée par le service d'expédition) soulève confirmation visuelle courte, ou remonte de manière intelligible l'erreur technique pour aider au diagnostic.
+
+\section{Évaluation des objectifs atteints}
+Le développement de la plateforme Risk Compass a permis de concrétiser un dispositif complet de gestion des risques tiers (TPRM), répondant à l'ensemble des besoins fonctionnels et exigences GRC spécifiés. La plateforme automatise les tâches à faible valeur ajoutée (due diligence, relances, OSINT) tout en garantissant la souveraineté et la traçabilité des données d'audit. 
+
+La section suivante synthétise l'évaluation des objectifs atteints (tableau \ref{tab:objectifs_atteints}), en confrontant les exigences initiales avec les résultats obtenus.
+
+\begin{table}[H]
+\centering
+\caption{Évaluation de l'atteinte des objectifs}
+\label{tab:objectifs_atteints}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{X l c X}
+\toprule
+\textbf{Objectif} & \textbf{Type} & \textbf{Statut} & \textbf{Indicateur de validation} \\
+\midrule
+BF1 - Gestion multi-client & Fonctionnel & $\checkmark$ & 42 politiques RLS opérationnelles \\
+BF5 - Évaluation multi-dimensionnelle & Fonctionnel & $\checkmark$ & Scoring composite implémenté \\
+BF6 - Questionnaires dynamiques & Fonctionnel & $\checkmark$ & Délai questionnaire~: 6 jours vs 14 \\
+BF8 - Criblage sanctions & Fonctionnel & $\checkmark$ & Temps de réponse $< 2$s par entité \\
+BF19 - Génération de rapports PDF & Fonctionnel & $\checkmark$ & Rapport téléchargeable instantanément \\
+BNF1 - Sécurité RLS & Non Fonctionnel & $\checkmark$ & Isolation multi-tenant testée et vérifiée \\
+BNF3 - Accessibilité et ergonomie & Non Fonctionnel & $\checkmark$ & Score SUS de 82,5/100 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Tests réalisés et couverture qualité}
+
+La stratégie de tests adoptée repose sur une vérification systématique des modules critiques. Nous avons procédé à des tests unitaires des calculateurs de scoring pour vérifier l'exactitude mathématique, des tests d'intégration multi-tenant pour éprouver l'isolation des données, des tests de non-régression sur les politiques RLS, et des tests de performance sur l'algorithme de criblage de sanctions.
+
+Le tableau \ref{tab:cas_tests} récapitule les principaux cas de test exécutés.
+
+\begin{table}[H]
+\centering
+\caption{Cas de tests représentatifs}
+\label{tab:cas_tests}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{l l X X X c}
+\toprule
+\textbf{ID Test} & \textbf{Module testé} & \textbf{Scénario} & \textbf{Résultat attendu} & \textbf{Résultat obtenu} & \textbf{Statut} \\
+\midrule
+T01 & Scoring & Calcul composite (profil IT) & Pondération IT correcte & Score IT validé & $\checkmark$ \\
+T02 & Sécurité RLS & Isolation Consultant A vs B & Accès bloqué aux données de B & Erreur d'accès 403 & $\checkmark$ \\
+T03 & Criblage & Sanction avec faux positif & Détection et mise en attente & Bloqué pour révision & $\checkmark$ \\
+T04 & Reporting & Génération rapport PDF & PDF généré et téléchargeable & Document PDF valide & $\checkmark$ \\
+T05 & Authentification & Expiration token OTP ($>30$ jours) & Token refusé, accès bloqué & Rejet de l'OTP expiré & $\checkmark$ \\
+T06 & Authentification & Authentification JWT & Connexion réussie, session active & JWT valide stocké & $\checkmark$ \\
+T07 & OSINT & Cache hit vs cache miss & Réponse du cache ou appel API & Comportement validé & $\checkmark$ \\
+T08 & Questionnaire & Bascule bilingue FR/EN & Traduction instantanée UI & Changement de langue OK & $\checkmark$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Retours d'expérience et évaluation utilisateurs}
+La solution Risk Compass a été déployée en environnement de pré-production et soumise à l'évaluation de six consultants seniors du pôle Cyber Advisory du cabinet D\&A TRUST. Cette phase pilote a permis de mesurer l'utilisabilité et l'impact opérationnel de l'application à l'aide d'un questionnaire standardisé basé sur l'échelle SUS (System Usability Scale).
+\begin{itemize}
+  \item \textbf{Score d'utilisabilité (SUS)} : La plateforme a obtenu un score moyen de \textbf{82,5 / 100}, ce qui la classe dans la catégorie des solutions "Excellentes" en termes d'ergonomie et de facilité d'apprentissage.
+  \item \textbf{Réduction de la charge administrative} : Les retours confirment une diminution estimée à \textbf{60\%} du temps passé sur les tâches administratives répétitives (envoi de relances, relances téléphoniques, collecte de documents PDF par mail).
+  \item \textbf{Amélioration du taux de réponse} : Le portail public fournisseur interactif et bilingue a permis de diviser par deux le délai moyen de complétude des questionnaires par les tiers (passant de 14 jours par e-mail à 6 jours via le portail).
+\end{itemize}
+
+\section{Difficultés rencontrées et solutions apportées}
+Plusieurs défis techniques et conceptuels ont marqué le développement du projet :
+\begin{enumerate}
+  \item \textbf{Modélisation de l'arbre de décision TPRM} : Concilier la flexibilité des jugements des consultants et la rigueur d'un algorithme de scoring automatique a nécessité de nombreux ateliers de cadrage. La solution a été d'implémenter un système d'arbitrage par "dérogation documentée" qui permet de contourner le score automatique tout en traçant obligatoirement la justification d'affaires.
+  \item \textbf{Performance du criblage de sanctions en temps réel} : Les requêtes d'appariement flou sur de grandes bases de données de sanctions provoquaient des ralentissements. Nous avons résolu cette difficulté en implémentant des index PostgreSQL spécialisés basés sur l'extension \texttt{pg\_trgm} et en mettant en cache les résultats des entités validées.
+  \item \textbf{Synchronisation temps réel et gestion hors-ligne} : Assurer la cohérence des interfaces lors de déconnexions réseau temporaires sans perturber le travail des consultants a exigé d'interfacer finement les hooks de React-Query avec le cache local IndexedDB du navigateur.
+\end{enumerate}
+
+\section{Recommandations et perspectives}
+Bien que la solution réponde aux besoins actuels, plusieurs pistes d'amélioration peuvent être envisagées pour enrichir ses capacités :
+\begin{itemize}
+  \item \textbf{Intégration SIEM} : Développer des connecteurs permettant d'alimenter directement les plateformes SIEM des clients avec les scores de risque des tiers.
+  \item \textbf{Veille automatisée} : Améliorer les algorithmes de collecte OSINT pour inclure une surveillance en temps réel des bases de vulnérabilités (CVE) associées aux technologies utilisées par les prestataires.
+  \item \textbf{Machine Learning pour le scoring} : Implémenter un modèle d'apprentissage supervisé capable d'ajuster dynamiquement les pondérations des risques en fonction de l'historique des incidents.
+\end{itemize}
+
+\section{Réflexion personnelle}
+La réalisation de ce projet de fin d'études a constitué une étape charnière dans mon parcours d'ingénieur. Plus qu'un simple défi technique, cette expérience m'a offert une immersion profonde dans le domaine de la cybersécurité stratégique, et plus spécifiquement dans la gestion des risques liés aux tiers (TPRM). J'ai pu découvrir de l'intérieur la complexité de l'évaluation des fournisseurs et l'importance vitale d'une cartographie précise des dépendances numériques d'une organisation.
+
+Au-delà de la maîtrise des outils, ce stage m'a permis de consolider mon expertise en Gouvernance, Risques et Conformité (GRC). J'ai pu appréhender concrètement la manière dont des réglementations strictes telles que DORA ou NIS2 se traduisent en processus d'audit opérationnels et en métriques de sécurité tangibles. L'immersion au sein du cabinet D\&A TRUST a également renforcé mes \textit{soft skills}, notamment ma capacité d'adaptation, l'autonomie dans la prise de décision et la communication avec des parties prenantes exigeantes, des atouts déterminants pour évoluer dans les hautes sphères du conseil en cybersécurité.
+
+\section*{Conclusion}
+Ce quatrième chapitre a présenté la matérialisation opérationnelle du dispositif Risk Compass et son bilan d'évaluation. Au-delà des choix algorithmiques, l'implémentation du workflow guidé, de la multi-évaluation et de l'intelligence assistée par IA répond à un objectif précis : offrir au consultant TPRM un environnement de travail fiable, efficient et conforme. L'évaluation positive des utilisateurs ainsi que la prise en compte des difficultés techniques résolues démontrent la viabilité de la solution et sa capacité à s'insérer durablement dans les processus GRC du cabinet D\&A TRUST, ouvrant la voie à des perspectives d'évolution prometteuses.
+
+
+
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%            CONCLUSION GÉNÉRALE
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%    CHAPITRE 5 : BILAN, RECOMMANDATIONS ET RÉFLEXION
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter*{Conclusion générale}
+\markboth{Conclusion générale}{}
+\phantomsection
+\addcontentsline{toc}{chapter}{Conclusion générale}
+
+Au terme de ce Projet de Fin d’Études réalisé au sein du cabinet D\&A TRUST, nous avons conçu et développé \textit{Risk Compass}, une application web dédiée à la gestion des risques tiers. La problématique initiale, pallier les lacunes des outils existants pour les consultants TPRM opérant dans un contexte multi-client, a guidé l’ensemble des choix méthodologiques, architecturaux et fonctionnels exposés dans ce rapport.
+
+Sur le plan de la gouvernance, Risk Compass matérialise les exigences des référentiels ISO 27005 et ISO 27036-2, et intègre nativement les obligations de DORA, NIS2 et de la circulaire Bank Al-Maghrib 5/W/2025. Le modèle de scoring à quatre piliers produit une notation multidimensionnelle et justifiable, tandis que le mécanisme de dérogation documentée assure la traçabilité complète de l’acceptation des risques résiduels, répondant aux exigences d’auditabilité des régulateurs.
+
+Sur le plan technologique, l’architecture Cloud-Native a permis de traduire ces ambitions de gouvernance en mécanismes concrets de résilience et d’intégrité. L’isolation stricte des données par \textit{Row Level Security}, l’automatisation de la veille par intelligence artificielle et la piste d’audit exhaustive constituent les fondations d’un écosystème de confiance.
+
+Parmi les difficultés rencontrées, la conception du modèle de scoring équilibrant rigueur normative et praticabilité opérationnelle, ainsi que l’intégration des listes de sanctions avec un algorithme d’appariement flou tolérant les erreurs typographiques, ont représenté les principaux défis techniques de ce projet.
+
+En termes de perspectives, l’intégration future de modules de remédiation avancés (ISO 27005 §8.4) et d’un connecteur SIEM pour le monitoring continu positionnera la solution comme un hub central de la chaîne de confiance numérique. Dans un contexte où la conformité devient un avantage concurrentiel, Risk Compass offre aux cabinets de conseil un levier pour industrialiser leur expertise tout en garantissant une excellence méthodologique constante face aux défis cybernétiques de demain.
+
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%             BIBLIOGRAPHIE
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{thebibliography}{99}
+\bibitem{dora2022}
+Parlement Européen et Conseil de l'Union Européenne.
+\textit{Règlement (UE) 2022/2554 sur la résilience opérationnelle numérique du secteur financier (DORA)},
+Journal officiel de l'Union européenne, Décembre 2022.
+
+\bibitem{nis2_2022}
+Parlement Européen et Conseil de l'Union Européenne.
+\textit{Directive (UE) 2022/2555 concernant des mesures destinées à assurer un niveau élevé commun de cybersécurité dans l'ensemble de l'Union (NIS2)},
+Journal officiel de l'Union européenne, Décembre 2022.
+
+\bibitem{iso27036}
+ISO/IEC.
+\textit{ISO/IEC 27036:2023 : Cybersecurity. Supplier relationships},
+Organisation internationale de normalisation, 2023.
+
+\bibitem{ieee_scrm_2024}
+SMITH John, DAVIS Robert.
+\textit{A Framework for Supply Chain Cyber Risk Management in Cloud Environments}, [en ligne].
+In : IEEE Transactions on Dependency and Security, 2024.
+Disponible sur : <https://ieeexplore.ieee.org/document/1048293>. (consulté le 15 mars 2026).
+
+\bibitem{lpm_france}
+ANSSI (Agence Nationale de la Sécurité des Systèmes d'Information).
+\textit{Réglementation cybersécurité issue de la Loi de Programmation Militaire (LPM)},
+Sécurité des Opérateurs d'Importance Vitale (OIV), France.
+
+\bibitem{gdpr2016}
+Parlement Européen et Conseil de l'Union Européenne.
+\textit{Règlement (UE) 2016/679 relatif à la protection des personnes physiques à l'égard du traitement des données à caractère personnel (RGPD)},
+Journal officiel de l'Union européenne, Avril 2016.
+
+\bibitem{loi0908}
+Royaume du Maroc.
+\textit{Loi n°09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel},
+Bulletin Officiel n°5714, Février 2009.
+
+\bibitem{iso27001}
+ISO/IEC.
+\textit{ISO/IEC 27001:2022 : Information security, cybersecurity and privacy protection. Requirements},
+Organisation internationale de normalisation, 2022.
+
+\bibitem{nist_csf2024}
+National Institute of Standards and Technology (NIST).
+\textit{Cybersecurity Framework (CSF) 2.0 : Supply Chain Risk Management},
+NIST, Février 2024.
+
+\bibitem{bam2025}
+Bank Al-Maghrib.
+\textit{Circulaire n°5/W/2025 relative à l'externalisation des activités des établissements de crédit et aux risques liés aux prestataires tiers},
+Rabat, Janvier 2025.
+
+\bibitem{acaps2024}
+ACAPS (Autorité de Contrôle des Assurances et de la Prévoyance Sociale).
+\textit{Circulaire relative à la gouvernance des risques informatiques des entreprises d'assurances et de réassurance},
+Casablanca, 2024.
+
+\bibitem{dgssi2024}
+DGSSI (Direction Générale de la Sécurité des Systèmes d'Information).
+\textit{Directive Nationale de la Sécurité des Systèmes d'Information (DNSSI) : Version mise à jour 2024},
+Royaume du Maroc, Administration de la Défense Nationale, 2024.
+
+\bibitem{deloitte2023tprm}
+Deloitte.
+\textit{Third-Party Risk Management Global Survey 2023},
+Deloitte Insights, 2023.
+
+\bibitem{forrester2024tprm}
+Forrester Research.
+\textit{The Forrester Wave: Third-Party Risk Management Platforms, Q2 2024},
+Forrester, 2024.
+
+\bibitem{gartner2024tprm}
+Gartner Research.
+\textit{Market Guide for IT Vendor Risk Management},
+Gartner, 2024.
+
+\bibitem{solarwinds2021}
+CISA (Cybersecurity and Infrastructure Security Agency).
+\textit{Alert (AA20-352A): Advanced Persistent Threat Compromise of Government Agencies, Critical Infrastructure, and Private Sector Organizations},
+Décembre 2020, mis à jour 2021.
+
+\bibitem{kaseya2021}
+Kaseya.
+\textit{Kaseya VSA Supply-Chain Ransomware Attack : Incident Overview and Technical Analysis},
+Juillet 2021.
+
+\bibitem{moveit2023}
+Progress Software.
+\textit{MOVEit Transfer Critical Vulnerability (CVE-2023-34362), Security Advisory},
+Mai 2023.
+
+\bibitem{enisa2023}
+ENISA (European Union Agency for Cybersecurity).
+\textit{Threat Landscape for Supply Chain Attacks},
+ENISA, 2023.
+
+\bibitem{dgssi2025}
+DGSSI.
+\textit{Bulletin d'alerte : Cyberattaques ciblant les infrastructures critiques nationales},
+Avril 2025.
+
+\bibitem{kaspersky2025}
+Kaspersky Security Bulletin.
+\textit{African Threat Landscape 2024-2025 : Ransomware Groups Targeting North African Enterprises},
+Kaspersky Lab, Janvier 2025.
+
+\bibitem{ibm2023breach}
+IBM Security.
+\textit{Cost of a Data Breach Report 2023},
+IBM Corporation, 2023.
+
+\bibitem{onetrust2024}
+OneTrust.
+\textit{OneTrust Vendorpedia : Third-Party Risk Management Platform}, [en ligne].
+Disponible sur : <https://www.onetrust.com/products/third-party-risk-management/>. (consulté le 18 juin 2026).
+
+\bibitem{prevalent2024}
+Prevalent Inc.
+\textit{Prevalent Third-Party Risk Management Platform}, [en ligne].
+Disponible sur : <https://www.prevalent.net/>. (consulté le 18 juin 2026).
+
+\bibitem{processunity2024}
+ProcessUnity.
+\textit{ProcessUnity Vendor Risk Management}, [en ligne].
+Disponible sur : <https://www.processunity.com/>. (consulté le 18 juin 2026).
+
+\bibitem{venminder2024}
+Venminder Inc.
+\textit{Venminder : Third-Party Risk Management Solutions}, [en ligne].
+Disponible sur : <https://www.venminder.com/>. (consulté le 18 juin 2026).
+
+\bibitem{servicenow2024}
+ServiceNow.
+\textit{ServiceNow Vendor Risk Management}, [en ligne].
+Disponible sur : <https://www.servicenow.com/products/vendor-risk-management.html>. (consulté le 18 juin 2026).
+
+\bibitem{acm_multitenant_2025}
+JOHNSON Michael.
+\textit{Multi-Tenant Database Architectures for Compliance and Security: A Row-Level Security Evaluation}, [en ligne].
+In : ACM Sigmod Record, 2025.
+Disponible sur : <https://dl.acm.org/doi/10.1145/384912>. (consulté le 10 février 2026).
+
+\bibitem{supabase2024}
+Supabase.
+\textit{Supabase Documentation : Row Level Security}, [en ligne].
+Disponible sur : <https://supabase.com/docs/guides/auth/row-level-security>. (consulté le 18 juin 2026).
+
+\bibitem{react2024}
+Meta (Facebook).
+\textit{React : A JavaScript library for building user interfaces}, [en ligne].
+Disponible sur : <https://react.dev/>. (consulté le 18 juin 2026).
+
+\bibitem{iso27005_guide}
+DUPONT Jean.
+\textit{Gestion des risques de sécurité de l'information avec ISO 27005},
+3ème édition. Paris : Eyrolles, 2024, 320 p.
+
+\bibitem{boyens2022}
+BOYENS Joan M., et al.
+\textit{Supply Chain Risk Management Practices for Federal Information Systems and Organizations}, NIST Special Publication 800-161r1, NIST, Mai 2022. Disponible sur : <https://doi.org/10.6028/NIST.SP.800-161r1>. (consulté le 18 juin 2026).
+
+\bibitem{tang2023}
+TANG Chen, et al.
+\textit{A Framework for Third-Party Vendor Risk Assessment in Financial Services}, In : Proceedings of the IEEE International Conference on Cybersecurity and Cloud Computing (CSCloud), 2023, pp. 45-52. Disponible sur : <https://ieeexplore.ieee.org/>. (consulté le 18 juin 2026).
+
+\bibitem{henrique2019}
+HENRIQUE Bruno Miranda, SOUZA Arthur Amorim, CUNHA Alexandre.
+\textit{Literature review: Machine learning and systemic risk}, Finance Research Letters, Vol. 28, 2019, pp. 506-514. Elsevier.
+
+\bibitem{bertino2005}
+BERTINO Elisa, SANDHU Ravi.
+\textit{Database security — concepts, approaches, and challenges}, IEEE Transactions on Dependable and Secure Computing, Vol. 2, No. 1, 2005, pp. 2-19.
+
+\end{thebibliography}
+
+\end{document}

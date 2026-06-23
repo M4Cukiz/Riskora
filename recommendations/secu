@@ -1,0 +1,9 @@
+Actionable Recommendations
+High Priority - Secure Environment Variables:
+Verify your .gitignore includes .env, .env.local, .env.development, and .env.production. If any .env file containing service-role keys or private API keys has already been committed, rotate those credentials immediately.
+
+Medium Priority - Supabase Token Expiry:
+Ensure that the supplier token column logic dictates a strict DB-level expires_at validation constraint to prevent indefinitely-lived access mechanisms. Adding a scheduled cron job (via pg_cron or an edge function) to proactively purge or invalidate expired custom tokens is highly recommended.
+
+Low Priority - Content Security Policy (CSP):
+Introduce a strict Content Security Policy (CSP) headers configuration in your deployment settings (e.g., Vercel or Netlify) to whitelist the execution of scripts strictly from your domain and the explicit CDN domains handling Supabase APIs. This will heavily mitigate Cross-Site Scripting (XSS) risks.

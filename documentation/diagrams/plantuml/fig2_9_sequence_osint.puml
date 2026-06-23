@@ -1,0 +1,36 @@
+@startuml fig2_9_sequence_osint
+'Figure 2.9 - Sequence diagram: OSINT intelligence collection via researchApiService
+title Figure 2.9 — Sequence Diagram — OSINT Intelligence Collection
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam SequenceArrowColor #34495E
+skinparam SequenceLifeLineBorderColor #95A5A6
+skinparam ParticipantBackgroundColor #FDFEFE
+skinparam ParticipantBorderColor #34495E
+
+actor "Consultant\n(React UI)" as UI
+participant "researchApiService\n(TypeScript)" as Svc
+database "Supabase Cache\n(intelligence_reports)" as Cache
+participant "Edge Function\n(research-supplier)" as Edge
+participant "OpenAI API +\nWeb Scraping" as Ext
+
+UI -> Svc : researchSupplier(name)
+Svc -> Cache : SELECT * WHERE supplier = name
+Cache --> Svc : cache hit / null
+
+alt Cache valid (hit)
+  Svc --> UI : IntelligenceReport (cached)
+else Cache missing / expired (miss)
+  Svc -> Edge : invoke research-supplier(name)
+  Edge -> Ext : chat completion + web search
+  Ext --> Edge : structured JSON\n(IntelligenceReport)
+  Edge -> Cache : INSERT intelligence_reports
+  Cache --> Edge : ok
+  Edge --> Svc : IntelligenceReport (fresh)
+  Svc --> UI : display OSINT report in UI
+end
+
+@enduml

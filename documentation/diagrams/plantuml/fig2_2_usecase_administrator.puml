@@ -1,0 +1,42 @@
+@startuml fig2_2_usecase_administrator
+'Figure 2.2 - Use Case Diagram, Administrator role
+title Figure 2.2 — Use Case Diagram — Administrator Role
+
+left to right direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam UsecaseBackgroundColor #FDFEFE
+skinparam UsecaseBorderColor #34495E
+skinparam ArrowColor #34495E
+skinparam ActorBorderColor #34495E
+
+actor Administrator as Admin
+
+rectangle "Risk Compass — Administration" {
+  usecase "Manage users" as UC1
+  usecase "Manage roles (RBAC)" as UC2
+  usecase "Validate client\nonboarding requests" as UC3
+  usecase "View audit trails (Logs)" as UC4
+  usecase "Export audit logs" as UC4a
+  usecase "Resolve support tickets" as UC5
+  usecase "View ticket detail" as UC5a
+  usecase "Close ticket" as UC5b
+  usecase "Publish global\nsystem announcements" as UC6
+  usecase "Schedule announcement\npublishing" as UC6a
+}
+
+Admin --> UC1
+Admin --> UC3
+Admin --> UC4
+Admin --> UC5
+Admin --> UC6
+
+UC1 ..> UC2 : <<include>>
+UC4 ..> UC4a : <<extend>>
+UC5 ..> UC5a : <<extend>>
+UC5 ..> UC5b : <<extend>>
+UC6 ..> UC6a : <<extend>>
+
+@enduml

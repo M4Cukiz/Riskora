@@ -1,0 +1,152 @@
+@startuml fig2_8_class_diagram_services
+'Figure 2.8 - Class diagram of Risk Compass business services
+title Figure 2.8 — Class Diagram — Business Services
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FDFEFE
+skinparam ClassBorderColor #34495E
+skinparam ArrowColor #34495E
+skinparam PackageBackgroundColor #F4F6F7
+skinparam PackageBorderColor #95A5A6
+
+package "Contexts" {
+  class AuthContext {
+    +user
+    +session
+    +signIn()
+    +signOut()
+  }
+  class EvaluationContext {
+    +currentStep
+    +evaluation
+    +setStep()
+  }
+  class ClientContext {
+    +activeClient
+    +setClient()
+  }
+}
+
+package "Calculators" {
+  class CriticalityCalculator {
+    +calculate(answers, isIT) : number
+    +calculateDimensionScores()
+  }
+  class RiskCalculator {
+    +calculateComposite(pillars, isIT) : number
+    +applySoftCap(score) : number
+    +calculateConfidenceScore() : number
+  }
+}
+
+package "Evaluation & Documents" {
+  class EvaluationService {
+    +createEvaluation()
+    +updateStep()
+    +submitAnswers()
+    +submitForApproval()
+  }
+  class DocumentValidator {
+    +validateFileType(file) : boolean
+    +extractMetadata(file)
+    +runSemanticAudit(documentText)
+  }
+  class RemediationService {
+    +generateActionPlan(evaluationId)
+    +calculateResidualGain(resolvedTasks) : number
+  }
+  class MonitoringService {
+    +trackExpirationAlerts()
+    +schedulePeriodicReviews()
+  }
+}
+
+package "Communication & Reporting" {
+  class EmailService {
+    +sendQuestionnaireInvitation(email, token)
+    +sendRemediationNotification()
+    +sendOnboardingStatusChange()
+  }
+  class PdfGenerator {
+    +generateDocument(assessmentData) : Blob
+  }
+  class EvaluationReportGenerator {
+    +buildReportStructure()
+    +embedVisualizations()
+  }
+}
+
+package "Intelligence & Sanctions" {
+  class SanctionsScreeningService {
+    +runFuzzyMatching(name) : SanctionMatch[]
+  }
+  class SanctionsRiskIntegration {
+    +integrateScreeningResults()
+  }
+  class ThreatIntelligenceService {
+    +fetchExternalCVEs(domain)
+    +checkAdverseMedia(name)
+  }
+  class IntelligenceAgent {
+    +analyzeText(prompt) : string
+  }
+  class WebScraper {
+    +scrapeWikipedia(name)
+    +scrapeOpenCorporates(name)
+  }
+  class ResearchApiService {
+    +researchSupplier(name) : IntelReport
+  }
+}
+
+package "Infrastructure" {
+  class AuthProvisioning {
+    +approveClientRequest(requestId)
+    +provisionClientUser()
+  }
+  class ActivityLogger {
+    +logAction(action, metadata)
+  }
+  class SupabaseClient {
+    +client
+  }
+}
+
+EvaluationContext ..> RiskCalculator : uses
+EvaluationContext ..> EvaluationService : uses
+AuthContext ..> EvaluationContext : uses
+
+EvaluationService ..> CriticalityCalculator : uses
+EvaluationService ..> RiskCalculator : uses
+EvaluationService ..> RemediationService : uses
+EvaluationService ..> DocumentValidator : uses
+EvaluationService ..> EmailService : uses
+EvaluationService ..> PdfGenerator : uses
+EvaluationService ..> ResearchApiService : uses
+EvaluationService ..> SanctionsRiskIntegration : uses
+
+PdfGenerator ..> EvaluationReportGenerator : uses
+
+ResearchApiService ..> ThreatIntelligenceService : uses
+ResearchApiService ..> IntelligenceAgent : uses
+ResearchApiService ..> WebScraper : uses
+
+SanctionsRiskIntegration ..> SanctionsScreeningService : uses
+
+AuthProvisioning ..> EmailService : uses
+
+EvaluationService ..> ActivityLogger : uses
+AuthProvisioning ..> ActivityLogger : uses
+
+EvaluationService ..> SupabaseClient : db
+MonitoringService ..> SupabaseClient : db
+ResearchApiService ..> SupabaseClient : db
+SanctionsScreeningService ..> SupabaseClient : db
+AuthProvisioning ..> SupabaseClient : db
+ActivityLogger ..> SupabaseClient : db
+
+@enduml

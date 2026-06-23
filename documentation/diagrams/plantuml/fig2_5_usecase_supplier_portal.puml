@@ -1,0 +1,44 @@
+@startuml fig2_5_usecase_supplier_portal
+'Figure 2.5 - Use Case Diagram, Supplier Portal
+title Figure 2.5 — Use Case Diagram — Supplier Portal
+
+left to right direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam UsecaseBackgroundColor #FDFEFE
+skinparam UsecaseBorderColor #34495E
+skinparam ArrowColor #34495E
+skinparam ActorBorderColor #34495E
+
+actor "Supplier /\nExternal Portal" as Supplier
+
+rectangle "Risk Compass — Supplier Portal" {
+  usecase "Receive secure link\n(OTP by email)" as UC1
+  usecase "Enter OTP code" as UC1a
+  usecase "Access the dynamic\nquestionnaire" as UC2
+  usecase "Select language (FR/EN)" as UC2a
+  usecase "Answer the dynamic\nquestionnaire" as UC3
+  usecase "Save answers" as UC3a
+  usecase "Upload supporting\ndocuments" as UC4
+  usecase "Upload files" as UC4a
+  usecase "View requested\ndocuments" as UC4b
+  usecase "View evaluation status" as UC5
+  usecase "View comments" as UC5a
+}
+
+Supplier --> UC1
+Supplier --> UC2
+Supplier --> UC3
+Supplier --> UC4
+Supplier --> UC5
+
+UC1 ..> UC1a : <<include>>
+UC2 ..> UC2a : <<include>>
+UC3 ..> UC3a : <<include>>
+UC4 ..> UC4a : <<include>>
+UC4 ..> UC4b : <<extend>>
+UC5 ..> UC5a : <<extend>>
+
+@enduml

@@ -1,0 +1,77 @@
+@startuml fig2_6_activity_tprm_evaluation
+'Figure 2.6 - Activity Diagram: Full TPRM process (swimlanes Consultant / System / Supplier)
+title Figure 2.6 — Activity Diagram — Full TPRM Process
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam ActivityBackgroundColor #FDFEFE
+skinparam ActivityBorderColor #34495E
+skinparam ArrowColor #34495E
+skinparam SwimlaneBorderColor #95A5A6
+
+|Consultant|
+start
+:Create / select a supplier (CRUD);
+:Configure the evaluation\n(service type, IT / Non-IT category);
+
+|System|
+:Compute raw inherent\ncriticality score (criticalityCalculator);
+
+if (Sanction detected?) then (yes)
+  :Critical sanctions score ->\nreal-time alert;
+  |Consultant|
+  :Review sanctions\nscreening results;
+else (no)
+endif
+
+|Consultant|
+:Launch OSINT intelligence\ncollection (AI search);
+:Send bilingual dynamic\nquestionnaire to the supplier;
+
+|System|
+:Generate temporary OTP token\n& send email (Resend);
+
+|Supplier|
+:Access the public portal\nvia the secure link;
+:Enter answers & upload\nsupporting documents;
+
+|System|
+:Save answers & notify\nthe consultant (Realtime);
+
+|Consultant|
+:Review & validate\ncompliance evidence;
+
+label ScoreLoop
+:Trigger residual\nrisk calculation;
+
+|System|
+:Compute composite risk score\n& soft-cap (riskCalculator);
+
+switch (Final risk level?)
+case ( Low — score >= 80 )
+  |Consultant|
+  :Approve the evaluation;
+case ( Medium — score 60-79 )
+  |Consultant|
+  :Conditional approval\n(derogation);
+case ( High — score 40-59 )
+  |Consultant|
+  :Create remediation plan\n(corrective actions);
+  :Track progress & close\nremediation actions;
+  note right
+    Closing the remediation actions
+    triggers a new scoring cycle
+  end note
+  goto ScoreLoop
+case ( Critical — score < 40 )
+  |Consultant|
+  :Reject the evaluation;
+endswitch
+
+|System|
+:Generate final PDF report\n(reportGenerator);
+stop
+
+@enduml

@@ -1,0 +1,47 @@
+@startgantt
+'Figure 1.3 - Project Planning & Progress (Gantt chart)
+title Risk Compass — Project Planning & Progress (02/02/2026 – 30/06/2026)
+skinparam backgroundColor white
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+
+Project starts 2026-02-02
+
+-- Phase 1: Initiation & Analysis --
+[Kickoff & onboarding] starts 2026-02-02 and lasts 14 days
+[TPRM state of the art] starts 2026-02-02 and lasts 28 days
+[Detailed requirements analysis] starts 2026-02-16 and lasts 21 days
+[UML modeling & mockups] starts 2026-02-23 and lasts 21 days
+[Requirements validated] happens 2026-03-16
+
+-- Phase 2: Design --
+[GRC framework & scoring methodology] starts 2026-03-02 and lasts 21 days
+[Database schema & Supabase design] starts 2026-03-09 and lasts 21 days
+[React / TypeScript software architecture] starts 2026-03-16 and lasts 21 days
+[Architecture validated] happens 2026-03-30
+
+-- Phase 3: Development (Scrum) --
+[Sprint 1 - Authentication & RBAC] starts 2026-03-30 and lasts 21 days
+[Sprint 2 - Multi-client management] starts 2026-04-06 and lasts 21 days
+[Sprint 2 - Supplier registry] starts 2026-04-13 and lasts 21 days
+[Sprint 3 - Evaluation workflow (6 steps)] starts 2026-04-20 and lasts 35 days
+[Sprint 3 - OTP questionnaires] starts 2026-05-04 and lasts 28 days
+[Sprint 3 - Supplier portal] starts 2026-05-11 and lasts 21 days
+[Sprint 4 - Sanctions screening] starts 2026-05-18 and lasts 14 days
+[Sprint 4 - AI OSINT intelligence] starts 2026-05-25 and lasts 14 days
+[Sprint 5 - PDF report generation] starts 2026-05-25 and lasts 14 days
+[Sprint 5 - Admin console] starts 2026-06-01 and lasts 14 days
+[Code freeze] happens 2026-06-15
+
+-- Phase 4: Testing & Deployment --
+[Unit & integration tests] starts 2026-06-01 and lasts 21 days
+[Bug fixes & optimizations] starts 2026-06-08 and lasts 14 days
+[Cloud deployment (Vercel)] starts 2026-06-15 and lasts 14 days
+[Go-Live] happens 2026-06-29
+
+-- Phase 5: Writing & Defense --
+[PFE report writing (continuous)] starts 2026-02-02 and lasts 147 days
+[Defense preparation] starts 2026-06-15 and lasts 14 days
+[PFE defense] happens 2026-06-30
+
+@endgantt

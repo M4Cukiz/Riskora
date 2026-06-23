@@ -1,0 +1,41 @@
+@startwbs
+'Figure 1.4 - Operational Framework & Pillars of Third-Party Risk Management
+<style>
+wbsDiagram {
+  .identify {
+    BackgroundColor #D6EAF8
+    LineColor #2980B9
+  }
+  .evaluate {
+    BackgroundColor #E8DAEF
+    LineColor #8E44AD
+  }
+  .remediate {
+    BackgroundColor #FADBD8
+    LineColor #C0392B
+  }
+}
+</style>
+
+* Third-Party Risk Management
+** <&magnifying-glass> 1. Identify <<identify>>
+*** Procurement / vendor accounting
+*** Fourth parties\n(sub-contractors of vendors)
+*** Third-party network connections
+*** Cloud security brokers (CASB)
+** <&eye> 2. Evaluate & Monitor <<evaluate>>
+*** Contracts (security clauses)
+*** Pre-engagement due diligence &\ncontinuous assurance
+*** Self-assessment campaigns
+*** Remote / on-site audits
+*** Performance & control\nindicators (MI)
+*** Threat intelligence &\ncontinuous monitoring
+*** Security ratings\n(cyber scoring)
+*** Offboarding management
+** <&wrench> 3. Remediate <<remediate>>
+*** Incident management
+*** Corrective action tracking
+*** Formal risk acceptance
+*** Centralized risk register
+
+@endwbs

@@ -1,0 +1,43 @@
+@startuml fig3_2_deployment_diagram
+'Figure 3.2 - Deployment diagram: Vercel (static CDN) + Supabase Cloud (BaaS)
+title Figure 3.2 — Deployment Diagram — Vercel (Static CDN) + Supabase Cloud (BaaS)
+
+left to right direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam NodeBackgroundColor #F4F6F7
+skinparam NodeBorderColor #95A5A6
+skinparam ComponentBackgroundColor #FDFEFE
+skinparam ComponentBorderColor #34495E
+skinparam DatabaseBackgroundColor #FDFEFE
+skinparam DatabaseBorderColor #34495E
+skinparam ArrowColor #34495E
+
+node "Web Browser" as Browser {
+  [SPA React 18 + Vite] as SPA
+  [TanStack Query /\nContexts / Hooks] as TSQ
+}
+
+node "Vercel CDN" as Vercel {
+  [Vite build\n(dist/ - static assets)] as Build
+  [HTTPS / TLS /\nSPA routing rewrites] as TLS
+}
+
+node "Supabase Cloud (AWS eu-west)" as Supabase {
+  [GoTrue Auth\nJWT + PKCE] as GoTrue
+  [PostgREST\nREST API] as PostgREST
+  [Realtime Server\nWebSocket] as Realtime
+  [Storage Buckets\nS3-compatible] as Storage
+  database "PostgreSQL 15\n19 tables, 42 RLS" as Postgres
+  [Edge Functions\nDeno - 7 functions] as Deno
+  [pg_cron\nscheduled jobs] as Cron
+  [Logs & Metrics] as Logs
+}
+
+Browser -right-> Vercel : HTTPS\n(serving the web app)
+Vercel -right-> Supabase : fetch CDN\n(resources & backend calls)
+Browser -down-> Supabase : REST API / WebSocket\nvia HTTPS (auth, data, realtime)
+
+@enduml

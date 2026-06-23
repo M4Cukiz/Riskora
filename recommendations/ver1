@@ -1,0 +1,10 @@
+Actionable Recommendations : 
+
+Migrate Sensitive Workloads to Edge Functions: Move IntelligenceAgent.ts, SanctionsScreeningService.ts, and third-party WebScraper integrations exclusively into Supabase Edge Functions. Expose only a secure internal endpoint to the frontend. This secures API secrets and performs heavy analytical lifting on the server.
+
+Server-Side Document Validation: Implement storage bucket triggers or use an Edge Function to re-validate documents (MIME type checking, malware scanning, size limits) during upload before moving files to a permanent storage directory. Do not rely solely on frontend logic.
+
+JSON Schema Enforcement: Adopt a library like Zod to rigorously validate the shape and contents of jsonb structures before writing to your Supabase tables.
+Offload PDF Generation: Move the PDFGenerator to a backend service/Edge Function. Generating detailed analytical PDF reports containing charts on the client-side blocks the browser’s main thread, potentially causing a poor user experience on lower-end devices.
+
+Caching External API Calls: Ensure you enforce cache durations at the DB/Edge level to avoid rate-limiting and exorbitant billing from third-party OSINT services.

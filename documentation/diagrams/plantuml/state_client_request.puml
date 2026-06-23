@@ -1,0 +1,20 @@
+@startuml state_client_request
+'Supplementary diagram - State diagram of a client access request (client_requests)
+title State Diagram — Client Access Request (client_requests)
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam StateBackgroundColor #FDFEFE
+skinparam StateBorderColor #34495E
+skinparam ArrowColor #34495E
+
+[*] --> pending : Form submission\n(Client Portal)
+pending --> under_review : Administrator\nstarts review
+under_review --> approved : Request approved\n(account created +\nconsultant assigned)
+under_review --> rejected : Request denied
+approved --> [*]
+rejected --> [*]
+
+@enduml

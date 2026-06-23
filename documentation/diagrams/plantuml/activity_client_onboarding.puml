@@ -1,0 +1,43 @@
+@startuml activity_client_onboarding
+'Supplementary diagram - Activity Diagram: Client Onboarding & Validation
+title Activity Diagram — Client Onboarding & Validation
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam ActivityBackgroundColor #FDFEFE
+skinparam ActivityBorderColor #34495E
+skinparam ArrowColor #34495E
+skinparam SwimlaneBorderColor #95A5A6
+
+|Client / Prospect|
+start
+:Submit access request\n(Client Portal);
+
+|System / Supabase|
+:Create record\n(client_requests, status=pending);
+:Notify administrator\nin real time;
+
+|Client / Prospect|
+:Receive tracking number\n(UUID token);
+
+|Administrator|
+:Open "Client Requests" tab\n(AdminRequestsTab);
+
+if (Decision on the request?) then (Approve)
+  :Approve the request;
+  |System / Supabase|
+  :Update status to "approved";
+  :Create client profile\n& login account;
+  :Send credentials &\nassign a consultant;
+else (Reject)
+  |System / Supabase|
+  :Update status to "rejected";
+endif
+
+|Client / Prospect|
+:Track request status\nvia UUID token;
+stop
+
+@enduml

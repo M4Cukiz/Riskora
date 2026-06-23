@@ -1,0 +1,42 @@
+@startuml fig2_4_usecase_client
+'Figure 2.4 - Use Case Diagram, Client role
+title Figure 2.4 — Use Case Diagram — Client Role
+
+left to right direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam UsecaseBackgroundColor #FDFEFE
+skinparam UsecaseBorderColor #34495E
+skinparam ArrowColor #34495E
+skinparam ActorBorderColor #34495E
+
+actor "Client /\nProspect" as Client
+
+rectangle "Risk Compass — Client Portal" {
+  usecase "Submit an onboarding request" as UC1
+  usecase "Provide company information" as UC1a
+  usecase "Track request via UUID token" as UC2
+  usecase "View request status" as UC2a
+  usecase "View the client portal\n(read-only)" as UC3
+  usecase "View evaluation reports" as UC3a
+  usecase "Download validated\naudit reports" as UC3b
+  usecase "Create a support ticket" as UC4
+  usecase "View ticket history" as UC4a
+  usecase "Receive support response" as UC4b
+}
+
+Client --> UC1
+Client --> UC2
+Client --> UC3
+Client --> UC4
+
+UC1 ..> UC1a : <<include>>
+UC2 ..> UC2a : <<extend>>
+UC3 ..> UC3a : <<extend>>
+UC3 ..> UC3b : <<extend>>
+UC4 ..> UC4a : <<extend>>
+UC4 ..> UC4b : <<extend>>
+
+@enduml

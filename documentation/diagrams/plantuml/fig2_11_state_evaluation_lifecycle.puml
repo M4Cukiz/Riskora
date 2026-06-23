@@ -1,0 +1,36 @@
+@startuml fig2_11_state_evaluation_lifecycle
+'Figure 2.11 - State diagram of an evaluation (tprm_evaluations)
+title Figure 2.11 — State Diagram — Evaluation Lifecycle (tprm_evaluations)
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam StateBackgroundColor #FDFEFE
+skinparam StateBorderColor #34495E
+skinparam ArrowColor #34495E
+
+[*] --> in_progress
+
+in_progress --> pending_questionnaire : Send questionnaire
+
+state pending_questionnaire {
+  [*] --> pending
+  pending : Token generated
+  pending --> in_progress_qr : First submission
+  in_progress_qr --> completed_qr : Final submission
+  pending --> expired : Deadline exceeded\n(> 30 days)
+}
+
+pending_questionnaire --> completed : Questionnaire completed\n& submitted
+
+completed --> under_remediation : High risk (score 40-59)\n-> Remediation plan
+under_remediation --> completed : Remediation actions closed\n(re-evaluation)
+
+completed --> approved : Low risk (>= 80)\nor derogation (60-79)
+completed --> rejected : Critical risk (< 40)\nor severe non-compliance
+
+approved --> [*]
+rejected --> [*]
+
+@enduml

@@ -1,0 +1,28 @@
+@startuml ch1_tprm_risk_lifecycle
+'Supplementary diagram - Third-Party Risk Lifecycle (Chapter 1)
+title Third-Party Risk Lifecycle
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam StateBackgroundColor #FDFEFE
+skinparam StateBorderColor #34495E
+skinparam ArrowColor #34495E
+
+state "1. Identification & Mapping" as S1
+state "2. Assessment & Due Diligence" as S2
+state "3. Scoring & Classification" as S3
+state "4. Contracting" as S4
+state "5. Continuous Monitoring" as S5
+state "6. Offboarding" as S6
+
+[*] --> S1
+S1 --> S2
+S2 --> S3
+S3 --> S4
+S4 --> S5
+S5 --> S6
+S5 --> S2 : Reassessment
+
+@enduml

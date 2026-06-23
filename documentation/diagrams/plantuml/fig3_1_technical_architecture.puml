@@ -1,0 +1,44 @@
+@startuml fig3_1_technical_architecture
+'Figure 3.1 - Technical architecture of Risk Compass (3 layers: SPA React, Supabase BaaS, External APIs)
+title Figure 3.1 — Technical Architecture of Risk Compass
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam PackageBackgroundColor #F4F6F7
+skinparam PackageBorderColor #95A5A6
+skinparam ComponentBackgroundColor #FDFEFE
+skinparam ComponentBorderColor #34495E
+skinparam ArrowColor #34495E
+
+package "Presentation Layer (React / TypeScript / Vite)" as Presentation {
+  [React 18 + Vite\n/ TypeScript] as UI
+  [Shadcn/ui /\nTailwindCSS] as Style
+  [React Router v6 /\nLazy loading] as Route
+  [TanStack Query] as Query
+  [AuthContext / EvaluationContext\n/ ClientContext] as Ctx
+  [criticalityCalculator /\nriskCalculator] as Calc
+  [reportGenerator /\npdfService] as Gen
+  [sanctionService / researchApiService /\nsupplierService / remediationService] as Svc
+}
+
+package "Backend Layer (Supabase BaaS)" as Backend {
+  [GoTrue Auth\nJWT / RLS] as Auth
+  [PostgREST API\n19 tables, 42 RLS] as API
+  [Realtime Server\nWebSocket] as RT
+  [Storage Buckets\nS3-compatible] as Store
+  [Edge Functions\nDeno] as Edge
+}
+
+package "External APIs" as External {
+  [OFAC SDN] as OFAC
+  [EU / UK / UN lists] as Lists
+  [OpenAI API] as OAI
+  [Resend API] as Resend
+}
+
+Presentation -down-> Backend : HTTPS / WSS
+Backend -down-> External : HTTP / HTTPS
+
+@enduml

@@ -1,0 +1,99 @@
+\babel@toc {french}{}\relax 
+\contentsline {chapter}{Dédicace}{i}{section*.2}%
+\contentsline {chapter}{Remerciements}{ii}{section*.4}%
+\contentsline {chapter}{Liste des acronymes et abréviations}{iii}{section*.6}%
+\contentsline {chapter}{Résumé}{iv}{section*.8}%
+\contentsline {chapter}{Abstract}{v}{section*.10}%
+\contentsline {chapter}{Liste des figures}{ix}{section*.11}%
+\contentsline {chapter}{Liste des tableaux}{x}{section*.12}%
+\contentsline {chapter}{Introduction générale}{1}{section*.14}%
+\contentsline {chapter}{\numberline {1}Contexte et organisme d'accueil}{3}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Présentation de l'organisme d'accueil}{3}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Domaines d'activité et structure organisationnelle de D\&A TRUST}{3}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Clients types et domaines d'intervention}{4}{subsection.1.1.2}%
+\contentsline {section}{\numberline {1.2}Contexte du projet}{5}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Genèse du besoin}{5}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Le rôle du consultant TPRM}{6}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}Périmètre fonctionnel confié dans le cadre du PFE}{7}{subsection.1.2.3}%
+\contentsline {section}{\numberline {1.3}Objectifs et livrables du projet}{7}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Objectifs GRC et cadre réglementaire unifié}{7}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Objectifs fonctionnels}{8}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Objectifs techniques}{9}{subsection.1.3.3}%
+\contentsline {subsection}{\numberline {1.3.4}Périmètre du PFE}{9}{subsection.1.3.4}%
+\contentsline {subsection}{\numberline {1.3.5}Déroulement du stage}{9}{subsection.1.3.5}%
+\contentsline {section}{\numberline {1.4}Le TPRM : concepts fondamentaux}{11}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Définition du Third Party Risk Management}{11}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Pourquoi le TPRM est devenu critique}{11}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.3}Cadre opérationnel et piliers du TPRM}{12}{subsection.1.4.3}%
+\contentsline {section}{\numberline {1.5}Étude des solutions existantes}{14}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Limites des solutions du marché pour le contexte de conseil}{14}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Gap identifié et justification du développement}{15}{subsection.1.5.2}%
+\contentsline {chapter}{\numberline {2}Conception fonctionnelle}{16}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Analyse des besoins}{16}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Typologies de risques liés aux tiers et modélisation du scoring}{16}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Pondérations adaptatives et personnalisation sectorielle}{17}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Identification des acteurs}{18}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}Modélisation des cas d'utilisation}{19}{subsection.2.1.4}%
+\contentsline {subsubsection}{Vue globale des cas d'utilisation}{19}{subsection.2.1.4}%
+\contentsline {subsubsection}{Cas d'utilisation de l'Administrateur}{20}{figure.caption.20}%
+\contentsline {subsubsection}{Cas d'utilisation du Consultant}{21}{figure.caption.21}%
+\contentsline {subsubsection}{Cas d'utilisation du Client}{22}{figure.caption.22}%
+\contentsline {subsubsection}{Cas d'utilisation du Fournisseur}{23}{figure.caption.23}%
+\contentsline {subsection}{\numberline {2.1.5}Processus TPRM (Diagramme d'Activité)}{24}{subsection.2.1.5}%
+\contentsline {subsection}{\numberline {2.1.6}Besoins fonctionnels}{25}{subsection.2.1.6}%
+\contentsline {subsubsection}{Module 1 : Identification des Fournisseurs et Tiers (Vendor Identification)}{25}{subsection.2.1.6}%
+\contentsline {subsubsection}{Module 2 : Évaluation des Risques et Due Diligence (Risk Assessment \& Due Diligence)}{26}{subsection.2.1.6}%
+\contentsline {subsubsection}{Module 3 : Surveillance et Registre (Continuous Monitoring \& Risk Register)}{27}{subsection.2.1.6}%
+\contentsline {subsubsection}{Module 4 : Contrôle d'Accès et Gouvernance (Access Control \& Governance)}{27}{subsection.2.1.6}%
+\contentsline {subsubsection}{Module 5 : Remédiation des Risques (Risk Remediation)}{27}{subsection.2.1.6}%
+\contentsline {subsubsection}{Module 6 : Automatisation et Efficacité Opérationnelle (Automation \& Efficiency)}{28}{subsection.2.1.6}%
+\contentsline {subsubsection}{Module 7 : Reporting et Visualisation (Reporting \& Visualization)}{28}{subsection.2.1.6}%
+\contentsline {subsubsection}{Module 8 : Intégrations Techniques (Ecosystem)}{28}{subsection.2.1.6}%
+\contentsline {subsection}{\numberline {2.1.7}Besoins non fonctionnels}{29}{subsection.2.1.7}%
+\contentsline {subsubsection}{BNF1 - Sécurité et isolation des données}{29}{subsection.2.1.7}%
+\contentsline {subsubsection}{BNF2 - Performance}{29}{subsection.2.1.7}%
+\contentsline {subsubsection}{BNF3 - Accessibilité et ergonomie}{29}{subsection.2.1.7}%
+\contentsline {subsubsection}{BNF4 - Maintenabilité et modularité}{30}{subsection.2.1.7}%
+\contentsline {subsubsection}{BNF5 - Disponibilité et déploiement}{30}{subsection.2.1.7}%
+\contentsline {subsection}{\numberline {2.1.8}Traçabilité réglementaire des besoins fonctionnels}{30}{subsection.2.1.8}%
+\contentsline {section}{\numberline {2.2}Logique métier et Diagrammes de Séquence}{31}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Architecture Logicielle et Classes de Services}{31}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Processus de collecte d'Intelligence (OSINT)}{32}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Workflow du Questionnaire Fournisseur}{33}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Cycle de vie d'une Évaluation}{34}{subsection.2.2.4}%
+\contentsline {subsection}{\numberline {2.2.5}Arbre de Décision Global (TPRM)}{35}{subsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.2.6}Architecture de Calcul du Risque Composite}{35}{subsection.2.2.6}%
+\contentsline {chapter}{\numberline {3}Conception technique}{37}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Architecture globale de la solution}{37}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Couche Front-end (Présentation)}{38}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Couche Métier (Services)}{39}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Couche Backend et Base de données (Supabase)}{39}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Infrastructure et Déploiement}{39}{subsection.3.1.4}%
+\contentsline {section}{\numberline {3.2}Choix et Benchmark Technologiques}{40}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Frontend : React vs Angular vs Vue.js}{41}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Backend : Supabase vs Firebase vs Backend Custom}{41}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}Modélisation du Scoring et Évaluation des Tiers}{43}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Choix de la méthode de scoring des tiers}{43}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Méthodologie de scoring et algorithme de calcul}{43}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Gouvernance, traçabilité et contrôle d'accès}{45}{subsection.3.3.3}%
+\contentsline {subsubsection}{Modèle de rôles et séparation des responsabilités}{45}{subsection.3.3.3}%
+\contentsline {subsubsection}{Piste d'audit et journalisation}{46}{table.caption.38}%
+\contentsline {subsubsection}{Workflow de décision et gouvernance du risque résiduel}{46}{table.caption.38}%
+\contentsline {chapter}{\numberline {4}Réalisation du projet et bilan critique}{48}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Implémentation des modules principaux}{48}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Orchestration de l'évaluation et des questionnaires}{48}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Algorithmes d'intégration des Sanctions}{48}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Multi-évaluation et Analyse des Tendances}{49}{subsection.4.1.3}%
+\contentsline {subsection}{\numberline {4.1.4}Pipeline d'Intelligence OSINT par IA}{49}{subsection.4.1.4}%
+\contentsline {subsection}{\numberline {4.1.5}Validation de Documents par Intelligence Artificielle}{49}{subsection.4.1.5}%
+\contentsline {section}{\numberline {4.2}Expérience utilisateur (UX) et Sécurité d'accès}{49}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Routage et profils}{49}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Tableau de Bord Administrateur Avancé}{49}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Notifications et retours visuels}{50}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Évaluation des objectifs atteints}{50}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Tests réalisés et couverture qualité}{51}{subsection.4.3.1}%
+\contentsline {section}{\numberline {4.4}Retours d'expérience et évaluation utilisateurs}{51}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Difficultés rencontrées et solutions apportées}{52}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Recommandations et perspectives}{52}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Réflexion personnelle}{53}{section.4.7}%
+\contentsline {chapter}{Conclusion générale}{54}{section*.42}%

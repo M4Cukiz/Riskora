@@ -1,0 +1,54 @@
+@startuml fig2_7_evaluation_flow_states
+'Figure 2.7 - Evaluation flow: 6 EvaluationStep steps & transitions
+title Figure 2.7 — Evaluation Flow (6 Steps & Transitions)
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam StateBackgroundColor #FDFEFE
+skinparam StateBorderColor #34495E
+skinparam ArrowColor #34495E
+
+[*] --> ServiceSelection
+ServiceSelection : Step 1 - Service selection\n(IT / Non-IT qualification)
+ServiceSelection --> DocumentCollection
+DocumentCollection : Step 2 - Document collection
+DocumentCollection --> Questionnaire
+Questionnaire : Step 3 - Bilingual dynamic\nquestionnaire
+
+state Questionnaire {
+  [*] --> SendInvitation
+  SendInvitation : Send invitation\n(unique token)
+  SendInvitation --> SupplierFillsIn
+  SupplierFillsIn : Supplier fills in\n(public portal)
+  SupplierFillsIn --> SaveRealtime
+  SaveRealtime : Save answers &\nsupporting evidence
+}
+
+Questionnaire --> CriticalityAssessment
+CriticalityAssessment : Step 4 - Criticality assessment\n(criticalityCalculator)
+CriticalityAssessment --> RiskScoring
+RiskScoring : Step 5 - Risk scoring\n(riskCalculator)
+RiskScoring --> Validation
+Validation : Step 6 - Validation & decision
+
+state Validation {
+  [*] --> ReviewAnswers
+  ReviewAnswers : Review answers,\nOSINT & screening
+  ReviewAnswers --> VerifyEvidence
+  VerifyEvidence : Verify documentary evidence
+  VerifyEvidence --> Decision
+  state Decision <<choice>>
+  Decision --> Approved : Low risk\n(score >= 80)
+  Decision --> Derogation : Medium risk (60-79)\n[Derogation]
+  Decision --> Remediation : High risk (40-59)\n[Action plan]
+  Decision --> Rejected : Critical risk\n(< 40)
+}
+
+Approved --> [*]
+Derogation --> [*]
+Remediation --> [*]
+Rejected --> [*]
+
+@enduml

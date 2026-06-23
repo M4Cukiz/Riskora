@@ -1,0 +1,83 @@
+@startuml fig2_3_usecase_consultant
+'Figure 2.3 - Use Case Diagram, Consultant role
+title Figure 2.3 — Use Case Diagram — Consultant Role
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam UsecaseBackgroundColor #FDFEFE
+skinparam UsecaseBorderColor #34495E
+skinparam ArrowColor #34495E
+skinparam ActorBorderColor #34495E
+skinparam PackageBackgroundColor #F4F6F7
+skinparam PackageBorderColor #95A5A6
+
+actor "Consultant /\nAnalyst" as C
+
+rectangle "Risk Compass Platform" {
+
+  package "A. Vendor Management" {
+    usecase "Manage suppliers (CRUD)" as A1
+    usecase "Manage client portfolio\n(multi-tenant)" as A2
+    usecase "View evaluation history" as A3
+  }
+
+  package "B. Risk Assessment" {
+    usecase "Evaluate a supplier" as B1
+    usecase "Calculate inherent criticality\n(5 dimensions)" as B2
+    usecase "Perform due diligence (DD)" as B3
+    usecase "Compute risk score\n(composite & soft-cap)" as B4
+    usecase "Verify evidence via\nsemantic AI" as B5
+    usecase "Screen against\nsanctions lists" as B6
+    usecase "Collect OSINT\nintelligence via AI" as B7
+    usecase "Approve / reject\nsupporting documents" as B8
+  }
+
+  package "C. Monitoring & Register" {
+    usecase "View centralized\nrisk register" as C1
+    usecase "Drive continuous\nsupplier monitoring" as C2
+    usecase "Track contract\nexpiry alerts" as C3
+  }
+
+  package "D. Remediation" {
+    usecase "Generate & assign\nremediation plans" as D1
+    usecase "Track progress &\nclose tasks" as D2
+  }
+
+  package "E. Reporting & Visualization" {
+    usecase "View dashboard & KPIs" as E1
+    usecase "Export compliance\nreport (PDF)" as E2
+  }
+
+  package "F. Operational Efficiency" {
+    usecase "Receive real-time\nnotifications" as F1
+    usecase "Search via keyboard\nshortcut (Cmd+K)" as F2
+    usecase "Create a support ticket" as F3
+  }
+}
+
+C --> A1
+C --> A2
+C --> A3
+C --> B1
+C --> C1
+C --> C2
+C --> C3
+C --> D1
+C --> D2
+C --> E1
+C --> E2
+C --> F1
+C --> F2
+C --> F3
+
+B1 ..> B2 : <<include>>
+B1 ..> B3 : <<include>>
+B1 ..> B4 : <<include>>
+B3 ..> B5 : <<extend>>
+B3 ..> B6 : <<extend>>
+B3 ..> B7 : <<extend>>
+B1 ..> B8 : <<extend>>
+
+@enduml

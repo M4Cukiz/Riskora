@@ -1,0 +1,37 @@
+@startuml fig2_12_decision_tree_tprm
+'Figure 2.12 - TPRM decision tree: from composite score to final decision
+title Figure 2.12 — TPRM Decision Tree
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam ActivityBackgroundColor #FDFEFE
+skinparam ActivityBorderColor #34495E
+skinparam ArrowColor #34495E
+skinparam ActivityDiamondBackgroundColor #FDFEFE
+
+start
+:Evaluation completed;
+
+if (Sanction detected?) then (yes)
+  :REJECTED\n(Sanctions score = 0);
+else (no)
+  switch (Composite risk score?)
+  case ( < 40 — Critical risk )
+    :REJECTED\n(monthly monitoring +\ncontract review);
+  case ( 40-59 — High risk )
+    :Remediation required\n(30-day action plan);
+    :Track & close\nremediation actions;
+    note right: triggers a new scoring cycle
+  case ( 60-79 — Medium risk )
+    :Approved with conditions\n(semi-annual monitoring);
+  case ( >= 80 — Low risk )
+    :APPROVED\n(annual monitoring);
+  endswitch
+endif
+
+:Generate final PDF report;
+stop
+
+@enduml

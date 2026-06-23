@@ -1,0 +1,43 @@
+@startuml fig2_10_sequence_questionnaire_workflow
+'Figure 2.10 - Sequence diagram: supplier questionnaire workflow (public portal + Realtime)
+title Figure 2.10 — Sequence Diagram — Supplier Questionnaire Workflow
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam SequenceArrowColor #34495E
+skinparam SequenceLifeLineBorderColor #95A5A6
+skinparam ParticipantBackgroundColor #FDFEFE
+skinparam ParticipantBorderColor #34495E
+
+actor "Consultant\n(React UI)" as UI
+participant "questionnaireService\n(TypeScript)" as Svc
+participant "Edge Function\n(send-questionnaire-email)" as Edge
+participant "Resend API" as Mail
+actor "Supplier\n(public portal)" as Prov
+participant "Supabase Realtime\n(WebSocket)" as RT
+
+UI -> Svc : sendQuestionnaire(evaluationId)
+Svc -> Edge : INSERT questionnaire_responses\n(status=pending, token)
+Edge -> Mail : invoke send-questionnaire-email(token, email)
+Mail --> Prov : POST /emails\n(portal link + OTP token)
+Prov --> Mail : 202 Accepted
+Mail --> Edge : ok
+Edge --> Svc : status = pending_questionnaire
+Svc --> UI : questionnaire sent
+
+== Supplier response ==
+Prov -> Edge : GET /portal?token=...\n(public portal)
+Edge --> Prov : dynamic questionnaire (sections)
+Prov -> Edge : POST answers + files\n(multipart)
+Edge -> Svc : UPSERT questionnaire_responses\n(status=completed)
+Edge -> RT : broadcast REALTIME\n(payload: evaluationId)
+RT --> UI : push notification\n-> consultant
+
+== Consultant review ==
+UI -> Svc : getQuestionnaireResponses(evaluationId)
+Svc --> UI : QuestionnaireResponse[] + files
+UI -> UI : render EvaluationAnswersViewer
+
+@enduml
